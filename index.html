@@ -176,7 +176,33 @@
     .sticky-nav-links{gap:20px}
     .sticky-nav-links a{position:relative;padding:8px 0}
     .sticky-nav-links a[aria-current="location"]::after{content:"";height:1px;background:var(--gold);position:absolute;bottom:2px;left:0;right:0}
-    header{padding:78px 0 38px;background:radial-gradient(ellipse at 82% 40%,#162b43 0%,transparent 49%),var(--navy);border-bottom:1px solid var(--gold-border)}
+    header{
+      padding:78px 0 38px;
+      background-color:var(--navy);
+      background-image:
+        linear-gradient(0deg,rgba(6,15,27,.92) 0%,rgba(6,15,27,.45) 22%,transparent 52%),
+        linear-gradient(90deg,rgba(6,15,27,.74) 0%,rgba(6,15,27,.70) 38%,rgba(6,15,27,.44) 67%,rgba(6,15,27,.24) 100%),
+        url('background.png');
+      background-size:cover;
+      background-position:center,center,left center;
+      background-repeat:no-repeat;
+      border-bottom:1px solid var(--gold-border);
+    }
+    header .hero-name{color:#fff8ec;text-shadow:0 2px 20px #050d19b3}
+    header .hero-name span{color:#f0d797}
+    header .hero-kicker{color:#ead39b;text-shadow:0 1px 8px #050d19}
+    header .hero-subtitle{color:#f5f1e7;text-shadow:0 1px 8px #050d19}
+    header .hero-desc{color:#e1e6ed;text-shadow:0 1px 8px #050d19}
+    header .secondary-action{background:#081524ba;color:#f0d797}
+    header .academic-bar{border-top:1px solid #d4b66f4d}
+    header .profile-links a{background:#0c192bd9;border-color:#d4b66f4d;color:#e1e6ed}
+    header .profile-links a:hover{color:#f0d797;border-color:var(--gold)}
+    header .hero-geometry{filter:drop-shadow(0 0 3px #0c192b);opacity:.85}
+    header .hero-image{background:#0c192b;border:2px solid var(--gold);box-shadow:0 12px 36px #0008}
+    header .stat-label{color:#dbe2eb}
+    @media(max-width:600px){
+      header{background-image:linear-gradient(0deg,rgba(6,15,27,.94),rgba(6,15,27,.77) 50%,rgba(6,15,27,.50)),url('background.png');background-position:center,left center}
+    }
     .hero-wrapper{grid-template-columns:minmax(0,1fr) 310px;gap:46px}
     .hero-kicker{font-size:.74rem;letter-spacing:.15em}
     .hero-name{font-size:clamp(3.4rem,6.4vw,5.3rem);line-height:1.02;margin:15px 0 15px}
@@ -277,6 +303,7 @@
       :root{color-scheme:light;--navy:#fff;--navy-card:#fff;--offwhite:#111;--offwhite-muted:#333;--gold:#725719;--gold-light:#725719;--gold-border:#aaa;--line:#ddd}
       #sticky-nav,#back-to-top,.hero-geometry,.hero-actions,.publication-search,.filter-row,.contact-actions{display:none!important}
       header,footer{background:#fff;padding:12px 0}
+      header .hero-name,header .hero-name span,header .hero-kicker,header .hero-subtitle,header .hero-desc,header .stat-label,header .profile-links a{color:#111;text-shadow:none;background:transparent}
       .pub-card,.highlight-card,.interest-card{break-inside:avoid}
       .hero-name{font-size:36pt}
     }
