@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nabil Chems Eddine — Mathematician</title>
+  <title>Nabil Chems Eddine | Mathematical Analysis &amp; PDEs</title>
+  <link rel="canonical" href="https://nabilchemseddine.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nabil Chems Eddine | Mathematical Analysis &amp; PDEs" />
+  <meta property="og:description" content="Research in nonlinear analysis, anisotropic PDEs, Sobolev spaces and variational methods." />
+  <meta property="og:url" content="https://nabilchemseddine.github.io/" />
+  <meta property="og:image" content="https://nabilchemseddine.github.io/profile-new.webp" />
   <meta name="description" content="Academic profile of Nabil Chems Eddine, PhD in Mathematical Analysis and Applications. Specializing in nonlinear elliptic PDEs, anisotropic Sobolev spaces, and variational methods." />
   <meta name="keywords" content="Nabil Chems Eddine, mathematician, nonlinear PDEs, Sobolev spaces, variational methods, elliptic equations" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,1043 +17,155 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
-    /* ===========================
-       CSS CUSTOM PROPERTIES
-    =========================== */
     :root {
-      --navy: #0B1F3A;
-      --navy-light: #112848;
-      --navy-card: #0E2240;
-      --navy-card-hover: #132a50;
-      --offwhite: #F5F0E8;
-      --offwhite-muted: #C8C0B0;
-      --gold: #C9A84C;
-      --gold-light: #dfc06a;
-      --gold-dim: rgba(201, 168, 76, 0.15);
-      --gold-border: rgba(201, 168, 76, 0.4);
-      --serif: 'Cormorant Garamond', Georgia, serif;
-      --sans: 'DM Sans', system-ui, sans-serif;
-      --max-width: 1200px;
-      --radius: 6px;
-    }
-
-    /* ===========================
-       RESET & BASE
-    =========================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      background-color: var(--navy);
-      color: var(--offwhite);
-      font-family: var(--sans);
-      font-weight: 400;
-      line-height: 1.7;
-      min-height: 100vh;
-      overflow-x: hidden;
-      /* Paper noise texture via SVG data URI */
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-      background-repeat: repeat;
-    }
-
-    /* ===========================
-       ANIMATIONS
-    =========================== */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(28px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-
-    @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0); }
-      50%       { box-shadow: 0 0 12px 3px rgba(201, 168, 76, 0.18); }
-    }
-
-    .anim-section {
-      opacity: 0;
-      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .anim-section:nth-child(1) { animation-delay: 0.05s; }
-    .anim-section:nth-child(2) { animation-delay: 0.18s; }
-    .anim-section:nth-child(3) { animation-delay: 0.31s; }
-    .anim-section:nth-child(4) { animation-delay: 0.44s; }
-    .anim-section:nth-child(5) { animation-delay: 0.57s; }
-    .anim-section:nth-child(6) { animation-delay: 0.70s; }
-
-    /* ===========================
-       LAYOUT
-    =========================== */
-    .container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    /* ===========================
-       THIN GOLD RULE
-    =========================== */
-    .section-rule {
-      display: block;
-      width: 48px;
-      height: 2px;
-      background: linear-gradient(to right, var(--gold), transparent);
-      margin-top: 8px;
-      margin-bottom: 36px;
-      border: none;
-    }
-
-    /* ===========================
-       SECTION HEADING
-    =========================== */
-    .section-heading {
-      font-family: var(--serif);
-      font-size: clamp(1.6rem, 3vw, 2rem);
-      font-weight: 600;
-      color: var(--offwhite);
-      letter-spacing: 0.01em;
-      margin-bottom: 0;
-    }
-
-    /* ===========================
-       HEADER / HERO
-    =========================== */
-    header {
-      padding: 80px 0 64px;
-      border-bottom: 1px solid rgba(201, 168, 76, 0.18);
-      position: relative;
-      background-image: linear-gradient(to right, rgba(11,31,58,0.75) 30%, rgba(11,31,58,0.35) 100%), url('background.png');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-    }
-
-    .hero-wrapper {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 32px;
-    }
-
-    .hero-text {
-      flex: 1;
-      min-width: 280px;
-    }
-
-    .hero-image-container {
-      flex-shrink: 0;
-      margin-top: 10px;
-    }
-
-    .hero-image {
-      width: 215px;
-      height: 215px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--gold);
-      padding: 8px;
-      background: rgba(201, 168, 76, 0.05);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(201, 168, 76, 0.15);
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-    }
-
-    .hero-image:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(201, 168, 76, 0.3);
-    }
-
-    header::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(to right, transparent, var(--gold), transparent);
-      opacity: 0.6;
-    }
-
-    .hero-name {
-      font-family: var(--serif);
-      font-size: clamp(2.8rem, 6vw, 4.2rem);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--offwhite);
-      line-height: 1.1;
-      margin-bottom: 10px;
-    }
-
-    .hero-name span {
-      color: var(--gold);
-    }
-
-    .hero-subtitle {
-      font-family: var(--serif);
-      font-size: clamp(1rem, 2.2vw, 1.25rem);
-      font-weight: 400;
-      font-style: italic;
-      color: var(--offwhite-muted);
-      margin-bottom: 14px;
-    }
-
-    .hero-desc {
-      font-size: 0.95rem;
-      color: var(--offwhite-muted);
-      max-width: 600px;
-      line-height: 1.6;
-      margin-bottom: 32px;
-    }
-
-    /* Nav links */
-    .hero-nav {
-      display: flex;
-      gap: 0;
-      margin-bottom: 40px;
-    }
-
-    .hero-nav a {
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--offwhite-muted);
-      text-decoration: none;
-      padding: 6px 0;
-      margin-right: 28px;
-      position: relative;
-      transition: color 0.25s;
-    }
-
-    .hero-nav a::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0; height: 1px;
-      background: var(--gold);
-      transition: width 0.3s ease;
-    }
-
-    .hero-nav a:hover,
-    .hero-nav a.active {
-      color: var(--gold);
-    }
-
-    .hero-nav a:hover::after,
-    .hero-nav a.active::after {
-      width: 100%;
-    }
-
-    /* ===========================
-       STICKY NAV
-    =========================== */
-    #sticky-nav {
-      position: fixed;
-      top: -100px;
-      left: 0; right: 0;
-      background: rgba(11, 31, 58, 0.95);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      z-index: 1000;
-      transition: top 0.3s ease;
-      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
-      padding: 14px 0;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    }
-
-    #sticky-nav.visible {
-      top: 0;
-    }
-
-    .sticky-nav-container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .sticky-nav-brand {
-      font-family: var(--serif);
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--offwhite);
-      text-decoration: none;
-      letter-spacing: -0.01em;
-    }
-
-    .sticky-nav-brand span {
-      color: var(--gold);
-    }
-
-    .sticky-nav-links {
-      display: flex;
-      gap: 28px;
-    }
-
-    .sticky-nav-links a {
-      font-size: 0.85rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--offwhite-muted);
-      text-decoration: none;
-      position: relative;
-      transition: color 0.25s;
-      padding: 4px 0;
-    }
-
-    .sticky-nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0; height: 1px;
-      background: var(--gold);
-      transition: width 0.3s ease;
-    }
-
-    .sticky-nav-links a:hover,
-    .sticky-nav-links a.active {
-      color: var(--gold);
-    }
-
-    .sticky-nav-links a:hover::after,
-    .sticky-nav-links a.active::after {
-      width: 100%;
-    }
-
-    @media (max-width: 800px) {
-      .sticky-nav-links {
-        display: none;
-      }
-    }
-
-    /* Stats bar */
-    .stats-bar {
-      display: flex;
-      gap: 0;
-      flex-wrap: wrap;
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      width: fit-content;
-      background: rgba(201, 168, 76, 0.04);
-    }
-
-    .stat-item {
-      padding: 10px 14px;
-      border-right: 1px solid var(--gold-border);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .stat-item:last-child {
-      border-right: none;
-    }
-
-    .stat-value {
-      font-family: var(--serif);
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--gold);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 0.73rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--offwhite-muted);
-    }
-
-    .stat-item a {
-      color: inherit;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .stat-item a:hover .stat-value {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* ===========================
-       MAIN CONTENT
-    =========================== */
-    main {
-      padding-top: 72px;
-    }
-
-    section {
-      margin-bottom: 80px;
-    }
-
-    /* ===========================
-       RESEARCH INTERESTS — CARDS
-    =========================== */
-    .interests-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .interest-card {
-      background: var(--navy-card);
-      border: 1px solid rgba(255,255,255,0.045);
-      border-left: 3px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 22px 22px 22px 20px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    .interest-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(201, 168, 76, 0.25);
-      background: var(--navy-card-hover);
-    }
-
-    .interest-symbol {
-      font-size: 1.8rem;
-      color: var(--gold);
-      opacity: 0.7;
-      margin-bottom: 10px;
-      font-family: var(--serif);
-      line-height: 1;
-    }
-
-
-
-    .interest-symbol sup {
-      font-size: 0.48em;
-      vertical-align: super;
-      line-height: 0;
-    }
-
-    .interest-title {
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--offwhite);
-      margin-bottom: 6px;
-    }
-
-    .interest-desc {
-      font-size: 0.855rem;
-      color: var(--offwhite-muted);
-      line-height: 1.6;
-    }
-
-
-    .supervision-card {
-      margin-top: 22px;
-      background: linear-gradient(135deg, rgba(201, 168, 76, 0.10), rgba(14, 34, 64, 0.96));
-      border: 1px solid var(--gold-border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      display: flex;
-      align-items: flex-start;
-      gap: 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    .supervision-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.30), 0 0 0 1px rgba(201, 168, 76, 0.22);
-      background: linear-gradient(135deg, rgba(201, 168, 76, 0.13), rgba(19, 42, 80, 0.98));
-    }
-
-    .supervision-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-border);
-      color: var(--gold);
-      background: rgba(201, 168, 76, 0.06);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-family: var(--serif);
-      font-size: 1.35rem;
-      line-height: 1;
-    }
-
-    .supervision-kicker {
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 5px;
-    }
-
-    .supervision-title {
-      font-family: var(--serif);
-      font-size: 1.14rem;
-      font-weight: 600;
-      color: var(--offwhite);
-      line-height: 1.35;
-      margin-bottom: 6px;
-    }
-
-    .supervision-desc {
-      font-size: 0.86rem;
-      color: var(--offwhite-muted);
-      line-height: 1.6;
-    }
-
-
-    .supervision-name {
-      color: var(--gold-light);
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-
-    /* ===========================
-       PUBLICATIONS
-    =========================== */
-
-    .section-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 0;
-    }
-
-    .publication-search {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .search-toggle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-border);
-      background: rgba(201, 168, 76, 0.04);
-      color: var(--gold);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.22s, box-shadow 0.22s, transform 0.22s;
-    }
-
-    .search-toggle:hover,
-    .search-toggle.active {
-      background: var(--gold-dim);
-      box-shadow: 0 0 14px rgba(201, 168, 76, 0.18);
-      transform: translateY(-1px);
-    }
-
-    .search-toggle svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
-      stroke-width: 2;
-      fill: none;
-    }
-
-    .pub-search-input {
-      width: 0;
-      opacity: 0;
-      pointer-events: none;
-      border: 1px solid var(--gold-border);
-      border-radius: 22px;
-      background: rgba(14, 34, 64, 0.92);
-      color: var(--offwhite);
-      font-family: var(--sans);
-      font-size: 0.82rem;
-      padding: 8px 0;
-      outline: none;
-      transition: width 0.28s ease, opacity 0.22s ease, padding 0.28s ease, box-shadow 0.22s;
-    }
-
-    .publication-search.open .pub-search-input {
-      width: min(260px, 44vw);
-      opacity: 1;
-      pointer-events: auto;
-      padding: 8px 14px;
-    }
-
-    .pub-search-input::placeholder {
-      color: rgba(200, 192, 176, 0.7);
-    }
-
-    .pub-search-input:focus {
-      box-shadow: 0 0 0 2px rgba(201, 168, 76, 0.15);
-    }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-
-    .filter-btn {
-      font-family: var(--sans);
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: var(--offwhite-muted);
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 20px;
-      padding: 5px 16px;
-      cursor: pointer;
-      transition: all 0.22s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--gold-border);
-      color: var(--gold);
-    }
-
-    .filter-btn.active {
-      background: var(--gold-dim);
-      border-color: var(--gold-border);
-      color: var(--gold);
-    }
-
-    .pub-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .pub-card {
-      background: var(--navy-card);
-      border: 1px solid rgba(255,255,255,0.045);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.25s ease;
-    }
-
-    .pub-card:hover {
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25), 0 0 0 1px rgba(201, 168, 76, 0.2);
-    }
-
-    .pub-card.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(6px);
-      position: absolute;
-      visibility: hidden;
-    }
-
-    .pub-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .pub-title {
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--gold);
-      line-height: 1.35;
-      margin-bottom: 6px;
-      text-decoration: none;
-      transition: color 0.2s, text-shadow 0.2s;
-    }
-
-    .pub-title:hover {
-      color: var(--gold-light);
-      text-shadow: 0 0 18px rgba(201, 168, 76, 0.4);
-    }
-
-    .pub-meta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 5px;
-    }
-
-    .pub-journal {
-      font-size: 0.8rem;
-      font-weight: 500;
-      font-variant: small-caps;
-      letter-spacing: 0.04em;
-      color: var(--offwhite-muted);
-    }
-
-    .pub-year-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--navy);
-      background: var(--gold);
-      border-radius: 3px;
-      padding: 1px 7px;
-      letter-spacing: 0.04em;
-    }
-
-    .pub-authors {
-      font-size: 0.805rem;
-      color: rgba(200, 192, 176, 0.7);
-    }
-
-    .pub-action {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-    }
-
-    .btn-view {
-      font-family: var(--sans);
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--gold);
-      text-decoration: none;
-      border: 1px solid var(--gold-border);
-      border-radius: 4px;
-      padding: 7px 14px;
-      white-space: nowrap;
-      transition: background 0.22s, color 0.22s, box-shadow 0.22s;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn-view:hover {
-      background: var(--gold-dim);
-      box-shadow: 0 0 14px rgba(201, 168, 76, 0.2);
-    }
-
-    .btn-view.disabled {
-      pointer-events: none;
-      opacity: 0.35;
-    }
-
-    /* ===========================
-       TEACHING TIMELINE
-    =========================== */
-    .timeline {
-      position: relative;
-      border-left: 2px solid var(--gold-border);
-      padding-left: 32px;
-      margin-left: 8px;
-    }
-    
-    .timeline-item {
-      position: relative;
-      margin-bottom: 28px;
-      background: var(--navy-card);
-      border: 1px solid rgba(255,255,255,0.045);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      transition: box-shadow 0.25s ease, transform 0.25s ease;
-    }
-
-    .timeline-item:hover {
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25), 0 0 0 1px rgba(201, 168, 76, 0.2);
-      transform: translateY(-2px);
-    }
-
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -40px;
-      top: 26px;
-      width: 14px;
-      height: 14px;
-      background: var(--navy-card);
-      border: 3px solid var(--gold);
-      border-radius: 50%;
-      box-shadow: 0 0 0 6px var(--navy);
-      z-index: 1;
-      box-sizing: border-box;
-    }
-
-    .timeline-date {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--gold);
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-
-    .timeline-title {
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--offwhite);
-      line-height: 1.35;
-      margin-bottom: 6px;
-    }
-
-    .timeline-desc {
-      font-size: 0.85rem;
-      color: var(--offwhite-muted);
-      line-height: 1.6;
-    }
-
-    .timeline-desc ul {
-      list-style-type: none;
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    
-    .timeline-desc ul li {
-      position: relative;
-      padding-left: 12px;
-    }
-    
-    .timeline-desc ul li::before {
-      content: '▹';
-      position: absolute;
-      left: 0;
-      color: var(--gold);
-    }
-
-    /* ===========================
-       REFEREEING JOURNALS
-    =========================== */
-    .journal-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .journal-tag {
-      font-size: 0.8rem;
-      font-weight: 400;
-      color: var(--offwhite-muted);
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      padding: 5px 14px;
-      background: transparent;
-      transition: background 0.22s, color 0.22s, box-shadow 0.22s;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    .journal-tag:hover {
-      background: var(--gold-dim);
-      color: var(--gold-light);
-      box-shadow: 0 0 12px rgba(201, 168, 76, 0.15);
-    }
-
-    /* ===========================
-       FOOTER
-    =========================== */
-    footer {
-      border-top: 1px solid rgba(201, 168, 76, 0.18);
-      padding: 40px 0 48px;
-      text-align: center;
-    }
-
-    .footer-copy {
-      font-size: 0.82rem;
-      color: var(--offwhite-muted);
-      margin-bottom: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--offwhite-muted);
-      text-decoration: none;
-      letter-spacing: 0.03em;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover {
-      color: var(--gold);
-    }
-
-    /* ===========================
-       BACK TO TOP BUTTON
-    =========================== */
-    #back-to-top {
-      position: fixed;
-      bottom: 32px;
-      right: 32px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--navy);
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      box-shadow: 0 4px 18px rgba(201, 168, 76, 0.35);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(12px);
-      transition: opacity 0.3s, transform 0.3s, box-shadow 0.3s;
-      z-index: 999;
-    }
-
-    #back-to-top.visible {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateY(0);
-    }
-
-    #back-to-top:hover {
-      box-shadow: 0 6px 24px rgba(201, 168, 76, 0.5);
-      animation: pulseGold 1.5s ease infinite;
-    }
-
-    /* ===========================
-       DIVIDER
-    =========================== */
-    .section-divider {
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(to right, transparent, rgba(201, 168, 76, 0.18), transparent);
-      margin: 0 0 80px;
-    }
-
-    /* ===========================
-       RESPONSIVE
-    =========================== */
-    @media (max-width: 768px) {
-      header {
-        background-attachment: scroll;
-      }
-    }
-
-    @media (max-width: 640px) {
-      header {
-        padding: 56px 0 48px;
-      }
-
-      .hero-wrapper {
-        flex-direction: column-reverse;
-        align-items: flex-start;
-        gap: 32px;
-      }
-
-      .hero-image {
-        width: 180px;
-        height: 180px;
-      }
-
-      .interests-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .supervision-card {
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .pub-card {
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .pub-action {
-        width: 100%;
-      }
-
-      .btn-view {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .stats-bar {
-        width: 100%;
-        flex-direction: column;
-      }
-
-      .stat-item {
-        border-right: none;
-        border-bottom: 1px solid var(--gold-border);
-        flex-direction: row;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .stat-item:last-child {
-        border-bottom: none;
-      }
-
-      #back-to-top {
-        bottom: 20px;
-        right: 20px;
-      }
-    }
-
-
-    @media (max-width: 640px) {
-      .section-title-row {
-        align-items: flex-start;
-        gap: 12px;
-      }
-
-      .publication-search.open .pub-search-input {
-        width: min(210px, 58vw);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        padding: 0 18px;
-      }
-
-      .hero-nav {
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-
-      .hero-nav a {
-        margin-right: 0;
-      }
-    }
-  </style>
+      --navy:#08172a; --navy-light:#10243c; --navy-card:#102239;
+      --offwhite:#f7f3ea; --offwhite-muted:#bbc8d5; --gold:#d9b96b;
+      --gold-light:#f0d797; --gold-border:rgba(217,185,107,.36);
+      --line:rgba(187,200,213,.16); --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'DM Sans',system-ui,sans-serif; --radius:12px; --max-width:1160px;
+      color-scheme:dark;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--navy);color:var(--offwhite);font:400 16px/1.7 var(--sans);overflow-wrap:anywhere}
+    h1,h2,h3,p{margin:0}
+    a{color:var(--gold-light);text-decoration:none}
+    a:hover{text-decoration:underline;text-underline-offset:4px}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    :focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
+    [hidden]{display:none!important}
+    .container,.sticky-nav-container{max-width:var(--max-width);padding:0 28px;margin:auto}
+    .skip-link{position:fixed;top:-100px;left:16px;z-index:2000;padding:10px 16px;background:var(--gold);color:var(--navy)}
+    .skip-link:focus{top:12px}
+    #sticky-nav{position:sticky;top:0;z-index:1000;background:rgba(8,23,42,.97);border-bottom:1px solid var(--line)}
+    .sticky-nav-container{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+    .sticky-nav-brand{font:600 1.36rem/1.1 var(--serif);color:var(--offwhite);white-space:nowrap}
+    .sticky-nav-brand span{color:var(--gold)}
+    .sticky-nav-links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+    .sticky-nav-links a{font-size:.82rem;color:var(--offwhite-muted);font-weight:500}
+    .sticky-nav-links a:hover,.sticky-nav-links a[aria-current="location"]{color:var(--gold-light)}
+    header{position:relative;padding:76px 0 52px;background:linear-gradient(90deg,rgba(8,23,42,.95),rgba(8,23,42,.82)),url('background.png') center/cover no-repeat;border-bottom:1px solid var(--gold-border)}
+    .hero-wrapper{display:grid;grid-template-columns:minmax(0,1fr) 260px;align-items:center;gap:54px}
+    .hero-kicker,.eyebrow{color:var(--gold);font-weight:600;font-size:.73rem;letter-spacing:.15em;text-transform:uppercase}
+    .hero-name{font:700 clamp(3rem,6.1vw,5.1rem)/.98 var(--serif);letter-spacing:-.035em;margin:14px 0 18px}
+    .hero-name span{color:var(--gold-light)}
+    .hero-subtitle{color:var(--offwhite);font-size:1.02rem;font-weight:500;margin-bottom:12px}
+    .hero-desc{font-size:1rem;color:var(--offwhite-muted);max-width:660px;line-height:1.75}
+    .hero-image-container{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .hero-image{display:block;width:236px;height:236px;object-fit:cover;object-position:center;border:2px solid var(--gold);border-radius:50%;padding:6px;box-shadow:0 14px 46px #0005}
+    .portrait-caption{font-size:.73rem;color:var(--offwhite-muted);text-align:center;letter-spacing:.04em}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+    .primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold-border);padding:11px 18px;border-radius:6px;font-size:.86rem;font-weight:600}
+    .primary-action{background:var(--gold);color:var(--navy)}
+    .secondary-action{background:#08172a60;color:var(--gold-light)}
+    .academic-bar{border-top:1px solid var(--line);margin-top:42px;padding-top:25px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .stats-bar{display:flex;gap:30px;align-items:center}
+    .stat-item{display:flex;flex-direction:column;gap:1px}
+    .stat-value{font:600 2.2rem/1 var(--serif);color:var(--gold-light)}
+    .stat-label{font-size:.71rem;letter-spacing:.065em;text-transform:uppercase;color:var(--offwhite-muted)}
+    .profile-links{display:flex;gap:8px;flex-wrap:wrap}
+    .profile-links a{border:1px solid var(--line);border-radius:5px;padding:6px 10px;font-size:.78rem;color:var(--offwhite-muted)}
+    .profile-links a:hover{border-color:var(--gold-border);color:var(--gold-light)}
+    main{padding-top:52px}
+    section{margin-bottom:58px;scroll-margin-top:12px}
+    .section-heading{font:600 clamp(2rem,3.5vw,2.75rem)/1.15 var(--serif);letter-spacing:-.015em}
+    .section-rule{display:block;width:48px;height:2px;background:var(--gold);margin:14px 0 24px}
+    .section-intro{color:var(--offwhite-muted);max-width:790px;font-size:.96rem;margin:0 0 24px}
+    .section-divider{height:1px;background:var(--line);margin:0 0 52px}
+    .interests-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .interest-card,.supervision-card,.highlight-card,.timeline-item{background:var(--navy-card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+    .interest-card{border-top:2px solid var(--gold-border)}
+    .interest-symbol{font:600 1.7rem/1.2 var(--serif);color:var(--gold-light);margin-bottom:12px;min-height:34px}
+    .interest-symbol sup,.interest-symbol sub{font-size:.62em}
+    .interest-title,.supervision-title,.timeline-title{font:600 1.36rem/1.3 var(--serif);color:var(--offwhite);margin:0 0 7px}
+    .interest-desc,.supervision-desc,.timeline-desc{color:var(--offwhite-muted);font-size:.9rem;line-height:1.65}
+    .supervision-card{display:flex;gap:18px;align-items:flex-start;margin-top:20px;background:linear-gradient(115deg,#192c3e,#102239)}
+    .supervision-icon{color:var(--gold-light);font:600 1.8rem/1.2 var(--serif);flex:0 0 40px;text-align:center}
+    .supervision-kicker,.timeline-date{font-size:.75rem;color:var(--gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+    .supervision-name{color:var(--gold-light);font-weight:600}
+    .highlights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .highlight-card{display:flex;flex-direction:column;gap:10px}
+    .highlight-journal{color:var(--gold);font-size:.75rem;font-weight:600;letter-spacing:.035em}
+    .highlight-card h3{font:600 1.45rem/1.25 var(--serif)}
+    .highlight-card p{color:var(--offwhite-muted);font-size:.89rem}
+    .math-line{font:500 1.35rem/1.4 Georgia,serif;color:var(--gold-light);padding:9px 12px;border-left:2px solid var(--gold-border);background:#08172a65;overflow-wrap:anywhere}
+    .highlight-card a{font-size:.83rem;font-weight:600;margin-top:auto;align-self:flex-start}
+    .section-title-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .publication-search{display:flex;align-items:center;gap:9px}
+    .search-toggle{border:1px solid var(--gold-border);background:var(--navy-card);color:var(--gold-light);width:42px;height:42px;border-radius:6px;display:grid;place-items:center;flex-shrink:0}
+    .search-toggle svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+    .pub-search-input{display:none;min-width:0;width:min(300px,36vw);border:1px solid var(--gold-border);background:var(--navy-card);color:var(--offwhite);border-radius:6px;padding:9px 12px;font-size:.86rem}
+    .publication-search.open .pub-search-input{display:block}
+    .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .filter-btn{background:transparent;color:var(--offwhite-muted);font-size:.81rem;border:1px solid var(--line);border-radius:6px;padding:6px 14px;min-height:36px}
+    .filter-btn:hover,.filter-btn.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+    .publication-status{color:var(--offwhite-muted);font-size:.81rem;margin-bottom:18px}
+    .pub-list{display:grid;gap:0;border-top:1px solid var(--line)}
+    .pub-card{display:flex;align-items:flex-start;gap:18px;padding:20px 4px;border-bottom:1px solid var(--line)}
+    .pub-body{flex:1;min-width:0}
+    .pub-title{display:inline-block;color:var(--offwhite);font:600 1.3rem/1.3 var(--serif);margin-bottom:7px}
+    .pub-title:hover{color:var(--gold-light)}
+    .pub-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+    .pub-journal{color:var(--gold-light);font-size:.82rem}
+    .pub-year-badge{border:1px solid var(--gold-border);font-size:.7rem;font-weight:600;color:var(--gold-light);padding:1px 7px;border-radius:4px}
+    .pub-authors{font-size:.83rem;color:var(--offwhite-muted)}
+    .pub-action{flex-shrink:0;display:flex;align-items:center;padding-top:4px}
+    .btn-view{display:inline-block;padding:7px 11px;border:1px solid var(--gold-border);border-radius:5px;color:var(--gold-light);font-size:.78rem;white-space:nowrap}
+    .btn-view:hover{background:#d9b96b17}
+    .timeline{display:grid;gap:13px;border-left:1px solid var(--gold-border);padding-left:20px}
+    .timeline-item{position:relative}
+    .timeline-item::before{content:'';position:absolute;left:-26px;top:28px;width:11px;height:11px;border:2px solid var(--gold);border-radius:50%;background:var(--navy)}
+    .timeline-desc ul{padding-left:18px;margin:6px 0 0}
+    .timeline-desc li::marker{color:var(--gold)}
+    .journal-tags{display:flex;flex-wrap:wrap;gap:9px}
+    .journal-tag{display:inline-flex;align-items:center;padding:8px 13px;border:1px solid var(--line);border-radius:6px;background:var(--navy-card);font-size:.83rem;color:var(--offwhite-muted)}
+    .journal-tag:hover{color:var(--gold-light);border-color:var(--gold-border)}
+    footer{border-top:1px solid var(--gold-border);background:#071320;padding:34px 0 44px}
+    .footer-copy{font-size:.8rem;color:var(--offwhite-muted);margin:0 0 13px}
+    .footer-links{display:flex;flex-wrap:wrap;gap:9px 22px}
+    .footer-links a{font-size:.84rem;color:var(--offwhite-muted)}
+    .footer-links a:hover{color:var(--gold-light)}
+    #back-to-top{position:fixed;bottom:22px;right:22px;width:44px;height:44px;border:0;border-radius:6px;background:var(--gold);color:var(--navy);font-size:1.2rem;z-index:999;box-shadow:0 4px 18px #0004}
+    @media(max-width:850px){
+      .sticky-nav-container{padding-top:10px;padding-bottom:10px;flex-wrap:wrap;gap:7px;min-height:0}
+      .sticky-nav-links{gap:10px 18px}
+      .hero-wrapper{grid-template-columns:minmax(0,1fr) 185px;gap:28px}
+      .hero-image{width:178px;height:178px}
+      header{padding:54px 0 36px}
+    }
+    @media(max-width:600px){
+      html{scroll-padding-top:122px}
+      .container,.sticky-nav-container{padding-left:18px;padding-right:18px}
+      .sticky-nav-container{align-items:flex-start}
+      .sticky-nav-links{gap:8px 13px}
+      .sticky-nav-links a{font-size:.76rem}
+      .hero-wrapper{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:24px}
+      .hero-image-container{align-items:flex-start}
+      .hero-image{width:158px;height:158px}
+      .hero-name{font-size:clamp(2.8rem,11vw,4rem)}
+      .hero-desc{font-size:.93rem}
+      .academic-bar{margin-top:30px;gap:20px}
+      .stats-bar{gap:24px}
+      main{padding-top:36px}
+      section{margin-bottom:40px}
+      .section-divider{margin-bottom:36px}
+      .interests-grid,.highlights-grid{grid-template-columns:1fr}
+      .interest-card,.highlight-card,.supervision-card,.timeline-item{padding:18px}
+      .supervision-card{gap:9px}
+      .pub-card{flex-direction:column;gap:7px}
+      .pub-action{padding:0}
+      .section-title-row{flex-wrap:wrap}
+      .pub-search-input{width:min(240px,65vw)}
+      .publication-search.open{flex:1;justify-content:flex-end}
+      .publication-search.open .pub-search-input{flex:1}
+      #back-to-top{bottom:14px;right:14px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#research">Skip to main content</a>
 
   <!-- ========== STICKY NAV ========== -->
   <div id="sticky-nav">
@@ -1056,76 +174,46 @@
       <nav class="sticky-nav-links" aria-label="Sticky navigation">
         <a href="#home">Home</a>
         <a href="#research">Research</a>
+        <a href="#highlights">Selected work</a>
         <a href="#publications">Publications</a>
         <a href="#teaching">Teaching</a>
         <a href="#refereeing">Refereeing</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </div>
 
   <!-- ========== HEADER ========== -->
   <header id="home">
-    <div class="container anim-section">
+    <div class="container">
       <div class="hero-wrapper">
         <div class="hero-text">
-          <p class="hero-subtitle">Mathematician &nbsp;·&nbsp; PhD in Mathematical Analysis and Applications</p>
+          <p class="hero-kicker">Mathematical analysis · Partial differential equations</p>
           <h1 class="hero-name">Nabil <span>Chems Eddine</span></h1>
-          <p class="hero-desc">
-            Specializing in nonlinear elliptic PDEs, anisotropic Sobolev spaces, and variational methods.
-          </p>
-
-          <nav class="hero-nav" aria-label="Primary navigation">
-            <a href="#home">Home</a>
-            <a href="#research">Research</a>
-            <a href="#publications">Publications</a>
-            <a href="#teaching">Teaching</a>
-            <a href="#refereeing">Refereeing</a>
-          </nav>
-
-          <div class="stats-bar" role="list">
-            <div class="stat-item" role="listitem">
-              <span class="stat-value"><span class="counter" data-target="22">0</span></span>
-              <span class="stat-label">Publications</span>
-            </div>
-            <div class="stat-item" role="listitem">
-              <span class="stat-value"><span class="counter" data-target="18">0</span>+</span>
-              <span class="stat-label">Journals Reviewed</span>
-            </div>
-            <div class="stat-item" role="listitem">
-              <a href="https://scholar.google.com/citations?user=wW8nHf4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar profile">
-                <span class="stat-value">Scholar ↗</span>
-                <span class="stat-label">Google Scholar</span>
-              </a>
-            </div>
-            <div class="stat-item" role="listitem">
-              <a href="https://www.researchgate.net/profile/Nabil-Chems-Eddine" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate profile">
-                <span class="stat-value">ResearchGate ↗</span>
-                <span class="stat-label">Academic Profile</span>
-              </a>
-            </div>
-            <div class="stat-item" role="listitem">
-              <a href="https://www.scopus.com/authid/detail.uri?authorId=57215579525" target="_blank" rel="noopener noreferrer" aria-label="Scopus profile">
-                <span class="stat-value">Scopus ↗</span>
-                <span class="stat-label">Author ID</span>
-              </a>
-            </div>
-            <div class="stat-item" role="listitem">
-              <a href="https://orcid.org/0000-0001-8503-1305" target="_blank" rel="noopener noreferrer" aria-label="ORCID profile">
-                <span class="stat-value">ORCID ↗</span>
-                <span class="stat-label">Profile</span>
-              </a>
-            </div>
-            <div class="stat-item" role="listitem">
-              <a href="https://mathscinet.ams.org/mathscinet/MRAuthorID/1381883" target="_blank" rel="noopener noreferrer" aria-label="MathSciNet author profile">
-                <span class="stat-value">MathSciNet ↗</span>
-                <span class="stat-label">Author Profile</span>
-              </a>
-            </div>
+          <p class="hero-subtitle">Mathematician · PhD in Mathematical Analysis and Applications</p>
+          <p class="hero-desc">My research explores the interplay between anisotropic functional spaces, critical nonlinearities and variational structures in partial differential equations. I also study spectral stability and directional effects in fractional evolution systems.</p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#publications">Explore publications</a>
+            <a class="secondary-action" href="mailto:nabil.chemseddine@um5r.ac.ma">Academic contact</a>
           </div>
         </div>
         <div class="hero-image-container">
-          <img src="profile-new.webp" alt="Nabil Chems Eddine" class="hero-image" />
+          <img src="profile-new.webp" alt="Nabil Chems Eddine" class="hero-image" width="236" height="236" />
+          <p class="portrait-caption">Mathematical analysis &amp; PDEs</p>
         </div>
+      </div>
+      <div class="academic-bar">
+        <div class="stats-bar">
+          <div class="stat-item"><span class="stat-value" id="publication-total">22</span><span class="stat-label">Listed publications</span></div>
+          <div class="stat-item"><span class="stat-value" id="journal-total">18</span><span class="stat-label">Refereeing journals</span></div>
+        </div>
+        <nav class="profile-links" aria-label="Academic profiles">
+          <a href="https://scholar.google.com/citations?user=wW8nHf4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+          <a href="https://orcid.org/0000-0001-8503-1305" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+          <a href="https://mathscinet.ams.org/mathscinet/MRAuthorID/1381883" target="_blank" rel="noopener noreferrer">MathSciNet ↗</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=57215579525" target="_blank" rel="noopener noreferrer">Scopus ↗</a>
+          <a href="https://www.researchgate.net/profile/Nabil-Chems-Eddine" target="_blank" rel="noopener noreferrer">ResearchGate ↗</a>
+        </nav>
       </div>
     </div>
   </header>
@@ -1138,6 +226,7 @@
       <section id="research" class="anim-section">
         <h2 class="section-heading">Research Interests</h2>
         <span class="section-rule" aria-hidden="true"></span>
+        <p class="section-intro">My work connects functional analysis and nonlinear PDEs, with particular emphasis on compactness, critical phenomena and the existence and multiplicity of solutions.</p>
 
         <div class="interests-grid">
           <div class="interest-card">
@@ -1148,21 +237,21 @@
             </p>
           </div>
           <div class="interest-card">
-            <div class="interest-symbol" aria-hidden="true">W</div>
+            <div class="interest-symbol" aria-hidden="true">W<sup>1, p(·)</sup></div>
             <div class="interest-title">Anisotropic Sobolev Spaces</div>
             <p class="interest-desc">
               Variable-exponent and anisotropic Sobolev frameworks, compact embeddings, trace phenomena, Hölder regularity, and concentration–compactness principles.
             </p>
           </div>
           <div class="interest-card">
-            <div class="interest-symbol" aria-hidden="true">Φ</div>
+            <div class="interest-symbol" aria-hidden="true">Φ′(u) = 0</div>
             <div class="interest-title">Variational Methods</div>
             <p class="interest-desc">
               Critical point theory, mountain-pass geometry, Nehari-type constraints, genus arguments, and min–max techniques for nonlinear energy functionals.
             </p>
           </div>
           <div class="interest-card">
-            <div class="interest-symbol" aria-hidden="true">(-Δ)<sup>s</sup></div>
+            <div class="interest-symbol" aria-hidden="true">M(ρ(u))</div>
             <div class="interest-title">Nonlocal &amp; Double-Phase Problems</div>
             <p class="interest-desc">
               Nonlocal Dirichlet problems, Schrödinger-type potentials, double-phase operators, and boundary value problems with heterogeneous growth conditions.
@@ -1184,13 +273,52 @@
 
       <div class="section-divider" aria-hidden="true"></div>
 
+
+      <section id="highlights">
+        <p class="eyebrow">Selected published research</p>
+        <h2 class="section-heading">Mathematical Contributions</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+        <p class="section-intro">Four recent papers illustrate how compactness, variational methods and spectral analysis address distinct mathematical questions.</p>
+        <div class="highlights-grid">
+          <article class="highlight-card">
+            <p class="highlight-journal">Fractional Calculus and Applied Analysis · 2026</p>
+            <h3>Critical anisotropic embeddings</h3>
+            <div class="math-line">W<sup>1, p⃗(·)</sup>(Ω) ↪ L<sup>q(·)</sup>(Ω)</div>
+            <p>Establishes critical embeddings at the harmonic-mean scale under quantitative assumptions, with compactness criteria and a concentration–compactness principle for anisotropic elliptic problems.</p>
+            <a href="https://doi.org/10.1007/s13540-026-00591-w" target="_blank" rel="noopener noreferrer">Read the paper ↗</a>
+          </article>
+          <article class="highlight-card">
+            <p class="highlight-journal">Journal of Mathematical Analysis and Applications · 2027</p>
+            <h3>Low-energy symmetric minimax theory</h3>
+            <div class="math-line">0 &lt; J(u) &lt; Λ<sub>*</sub></div>
+            <p>Localizes symmetric minimax and deformation arguments to an energy window with Palais–Smale compactness, combining genus and pseudo-index methods.</p>
+            <a href="https://doi.org/10.1016/j.jmaa.2026.131090" target="_blank" rel="noopener noreferrer">Read the paper ↗</a>
+          </article>
+          <article class="highlight-card">
+            <p class="highlight-journal">Communications in Analysis and Mechanics · 2026</p>
+            <h3>Critical bi-nonlocal elliptic equations</h3>
+            <div class="math-line">M(ρ(u)) · 𝓛(u)</div>
+            <p>Studies compactness and multiplicity for critical anisotropic Schrödinger–Kirchhoff equations with an additional nonlocal reaction, using monotonicity and variational methods.</p>
+            <a href="https://www.aimspress.com/article/doi/10.3934/cam.2026035" target="_blank" rel="noopener noreferrer">Read the paper ↗</a>
+          </article>
+          <article class="highlight-card">
+            <p class="highlight-journal">Applied Mathematics and Computation · 2027</p>
+            <h3>Directional stability in fractional systems</h3>
+            <div class="math-line">M<sub>k</sub> = J − diag(kᵀA₁k, kᵀA₂k)</div>
+            <p>Characterizes linear instability thresholds via Fourier modes, with a high-frequency exclusion bound reducing the search for the first unstable direction to finitely many modes below a prescribed order.</p>
+            <a href="https://doi.org/10.1016/j.amc.2026.130370" target="_blank" rel="noopener noreferrer">Read the paper ↗</a>
+          </article>
+        </div>
+      </section>
+      <div class="section-divider" aria-hidden="true"></div>
+
       <!-- PUBLICATIONS -->
       <section id="publications" class="anim-section">
         <div class="section-title-row">
           <h2 class="section-heading">Publications</h2>
           <div class="publication-search" id="publication-search">
             <input class="pub-search-input" id="pub-search-input" type="search" placeholder="Search publications" aria-label="Search publications" />
-            <button class="search-toggle" id="pub-search-toggle" type="button" aria-label="Search publications" title="Search publications">
+            <button class="search-toggle" id="pub-search-toggle" type="button" aria-expanded="false" aria-controls="pub-search-input" aria-label="Search publications" title="Search publications">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"></circle>
                 <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
@@ -1212,6 +340,8 @@
           <button class="filter-btn" data-year="2020" id="filter-2020">2020</button>
         </div>
 
+        <p class="publication-status" id="publication-status" role="status" aria-live="polite">22 publications · Bibliographic years follow the assigned journal issue when available.</p>
+        <p id="publication-empty" hidden>No matching publications. Try another keyword or year.</p>
         <div class="pub-list" id="pub-list">
 
           <div class="pub-card" data-year="2027">
@@ -1227,6 +357,22 @@
             </div>
             <div class="pub-action">
               <a class="btn-view" href="https://www.sciencedirect.com/science/article/abs/pii/S0022247X2600702X?via%3Dihub" target="_blank" rel="noopener noreferrer">→ View Paper</a>
+            </div>
+          </div>
+
+          <div class="pub-card" data-year="2027">
+            <div class="pub-body">
+              <a class="pub-title" href="https://doi.org/10.1016/j.amc.2026.130370" target="_blank" rel="noopener noreferrer">
+                Linear threshold and directional shell selection for anisotropic Caputo reaction–diffusion systems
+              </a>
+              <div class="pub-meta">
+                <span class="pub-journal">Applied Mathematics and Computation, 536, Article 130370</span>
+                <span class="pub-year-badge">2027</span>
+              </div>
+              <p class="pub-authors">Nabil Chems Eddine</p>
+            </div>
+            <div class="pub-action">
+              <a class="btn-view" href="https://doi.org/10.1016/j.amc.2026.130370" target="_blank" rel="noopener noreferrer">→ View Paper</a>
             </div>
           </div>
 
@@ -1248,22 +394,6 @@
 
           <div class="pub-card" data-year="2026">
             <div class="pub-body">
-              <a class="pub-title" href="https://doi.org/10.1016/j.amc.2026.130370" target="_blank" rel="noopener noreferrer">
-                Linear threshold and directional shell selection for anisotropic Caputo reaction–diffusion systems
-              </a>
-              <div class="pub-meta">
-                <span class="pub-journal">Applied Mathematics and Computation</span>
-                <span class="pub-year-badge">2026</span>
-              </div>
-              <p class="pub-authors">Nabil Chems Eddine</p>
-            </div>
-            <div class="pub-action">
-              <a class="btn-view" href="https://doi.org/10.1016/j.amc.2026.130370" target="_blank" rel="noopener noreferrer">→ View Paper</a>
-            </div>
-          </div>
-
-          <div class="pub-card" data-year="2026">
-            <div class="pub-body">
               <a class="pub-title" href="https://doi.org/10.1007/s13540-026-00591-w" target="_blank" rel="noopener noreferrer">
                 Anisotropic variable exponent Sobolev spaces and applications to elliptic equations with critical growth
               </a>
@@ -1271,7 +401,7 @@
                 <span class="pub-journal">Fractional Calculus and Applied Analysis</span>
                 <span class="pub-year-badge">2026</span>
               </div>
-              <p class="pub-authors">with Maria Alessandra Ragusa</p>
+              <p class="pub-authors">Nabil Chems Eddine, Maria Alessandra Ragusa</p>
             </div>
             <div class="pub-action">
               <a class="btn-view" href="https://doi.org/10.1007/s13540-026-00591-w" target="_blank" rel="noopener noreferrer">→ View Paper</a>
@@ -1670,9 +800,11 @@
   </main>
 
   <!-- ========== FOOTER ========== -->
-  <footer>
+  <footer id="contact">
     <div class="container">
-      <p class="footer-copy">© 2026 Nabil Chems Eddine &nbsp;·&nbsp; Built with care</p>
+      <h2 class="section-heading">Contact &amp; Academic Profiles</h2>
+      <span class="section-rule" aria-hidden="true"></span>
+      <p class="footer-copy">© 2026 Nabil Chems Eddine · Academic website</p>
       <div class="footer-links">
         <a href="https://scholar.google.com/citations?user=wW8nHf4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
         <a href="https://www.researchgate.net/profile/Nabil-Chems-Eddine" target="_blank" rel="noopener noreferrer">ResearchGate</a>
@@ -1686,195 +818,69 @@
   </footer>
 
   <!-- ========== BACK TO TOP ========== -->
-  <button id="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+  <button id="back-to-top" aria-label="Back to top" title="Back to top" hidden>↑</button>
 
   <!-- ========== JAVASCRIPT ========== -->
   <script>
-    /* Back to Top */
-    const btn = document.getElementById('back-to-top');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 300) {
-        btn.classList.add('visible');
-      } else {
-        btn.classList.remove('visible');
-      }
-    });
-    btn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    /* Publication Filter and Search */
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const pubCards   = document.querySelectorAll('.pub-card');
-    const pubList    = document.getElementById('pub-list');
-    const pubSearch  = document.getElementById('publication-search');
-    const searchBtn  = document.getElementById('pub-search-toggle');
-    const searchInput = document.getElementById('pub-search-input');
-    let activeYear = 'all';
-
-    const normalizeText = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-
-    const applyPublicationFilters = () => {
-      const query = normalizeText(searchInput ? searchInput.value.trim() : '');
-
-      pubCards.forEach(card => {
-        const cardYear = card.dataset.year;
-        const yearMatch = (activeYear === 'all') || (cardYear === activeYear);
-        const textMatch = !query || normalizeText(card.innerText).includes(query);
-        const show = yearMatch && textMatch;
-
-        if (show) {
-          card.classList.remove('hidden');
-          card.style.position = '';
-          card.style.visibility = '';
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    };
-
-    filterBtns.forEach(button => {
-      button.addEventListener('click', () => {
-        activeYear = button.dataset.year;
-        filterBtns.forEach(b => b.classList.remove('active'));
-        button.classList.add('active');
-        applyPublicationFilters();
-      });
-    });
-
-    if (searchBtn && pubSearch && searchInput) {
-      searchBtn.addEventListener('click', () => {
-        pubSearch.classList.toggle('open');
-        searchBtn.classList.toggle('active');
-        if (pubSearch.classList.contains('open')) {
-          searchInput.focus();
-        } else {
-          searchInput.value = '';
-          applyPublicationFilters();
-        }
-      });
-
-      searchInput.addEventListener('input', applyPublicationFilters);
-    }
-
-    /* Intersection Observer for scroll-triggered animations on cards */
-    const observerOptions = {
-      threshold: 0.08,
-      rootMargin: '0px 0px -40px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          observer.unobserve(entry.target);
-        }
-      });
-    }, observerOptions);
-
-    /* Animate pub cards individually on scroll */
-    pubCards.forEach((card, i) => {
-      card.style.opacity = '0';
-      card.style.transform = 'translateY(20px)';
-      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s ease';
-      card.style.transitionDelay = `${i * 0.04}s`;
-      observer.observe(card);
-    });
-
-    /* Animate interest cards */
-    document.querySelectorAll('.interest-card').forEach((card, i) => {
-      card.style.opacity = '0';
-      card.style.transform = 'translateY(16px)';
-      card.style.transition = `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s, box-shadow 0.25s, background 0.25s`;
-      observer.observe(card);
-    });
-
-
-
-    /* Animate supervision card */
-    document.querySelectorAll('.supervision-card').forEach((card) => {
-      card.style.opacity = '0';
-      card.style.transform = 'translateY(16px)';
-      card.style.transition = 'opacity 0.55s ease, transform 0.55s ease, box-shadow 0.25s ease, background 0.25s ease';
-      observer.observe(card);
-    });
-
-    /* Animate journal tags */
-    document.querySelectorAll('.journal-tag').forEach((tag, i) => {
-      tag.style.opacity = '0';
-      tag.style.transform = 'translateY(10px)';
-      tag.style.transition = `opacity 0.4s ease ${i * 0.05}s, transform 0.4s ease ${i * 0.05}s, background 0.22s, color 0.22s, box-shadow 0.22s`;
-      observer.observe(tag);
-    });
-
-    /* Animate timeline items */
-    document.querySelectorAll('.timeline-item').forEach((item, i) => {
-      item.style.opacity = '0';
-      item.style.transform = 'translateY(20px)';
-      item.style.transition = `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s, box-shadow 0.25s ease`;
-      observer.observe(item);
-    });
-
-    /* Sticky Nav & Scroll Spy */
-    const stickyNav = document.getElementById('sticky-nav');
-    const sections = document.querySelectorAll('header, section');
-    const navLinks = document.querySelectorAll('.hero-nav a, .sticky-nav-links a');
-
-    window.addEventListener('scroll', () => {
-      /* Sticky Nav Visibility */
-      if (window.scrollY > 400) {
-        stickyNav.classList.add('visible');
-      } else {
-        stickyNav.classList.remove('visible');
-      }
-
-      /* Scroll Spy */
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (window.scrollY >= sectionTop - 150) {
-          current = section.getAttribute('id');
-        }
-      });
-
-      navLinks.forEach(a => {
-        a.classList.remove('active');
-        if (a.getAttribute('href') === `#${current}`) {
-          a.classList.add('active');
-        }
-      });
-    });
-
-    /* Counter Animation using Intersection Observer */
-    const counters = document.querySelectorAll('.counter');
-    const counterObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const counter = entry.target;
-          const target = +counter.getAttribute('data-target');
-          const duration = 1500; // ms
-          const increment = target / (duration / 16); 
-          let current = 0;
-
-          const updateCounter = () => {
-            current += increment;
-            if (current < target) {
-              counter.innerText = Math.ceil(current);
-              requestAnimationFrame(updateCounter);
-            } else {
-              counter.innerText = target;
-            }
-          };
-          updateCounter();
-          observer.unobserve(counter);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    counters.forEach(counter => counterObserver.observe(counter));
-  </script>
+    (() => {
+      const cards = Array.from(document.querySelectorAll('.pub-card'));
+      const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+      const search = document.getElementById('pub-search-input');
+      const searchToggle = document.getElementById('pub-search-toggle');
+      const searchPanel = document.getElementById('publication-search');
+      const status = document.getElementById('publication-status');
+      const empty = document.getElementById('publication-empty');
+      const total = document.getElementById('publication-total');
+      const journals = document.getElementById('journal-total');
+      let year = 'all';
+      const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[–—−]/g,'-').replace(/\s+/g,' ').trim();
+      const records = cards.map(card => ({card, year:card.dataset.year, text:normalize(card.textContent + ' ' + Array.from(card.querySelectorAll('a')).map(a=>a.href).join(' '))}));
+      const apply = () => {
+        const words = normalize(search.value).split(' ').filter(Boolean);
+        let shown = 0;
+        records.forEach(record => {
+          const match = (year==='all'||record.year===year) && words.every(word=>record.text.includes(word));
+          record.card.hidden = !match;
+          if(match) shown++;
+        });
+        buttons.forEach(button=>{
+          const active = button.dataset.year===year;
+          button.classList.toggle('active',active);
+          button.setAttribute('aria-pressed',String(active));
+        });
+        status.textContent = shown+' of '+cards.length+' publications · Bibliographic years follow the assigned journal issue when available.';
+        empty.hidden = shown!==0;
+      };
+      buttons.forEach(button=>button.addEventListener('click',()=>{year=button.dataset.year;apply();}));
+      search.addEventListener('input',apply);
+      const openSearch = open => {
+        searchPanel.classList.toggle('open',open);
+        searchToggle.setAttribute('aria-expanded',String(open));
+        if(open) search.focus();
+        else {search.value='';apply();searchToggle.focus();}
+      };
+      searchToggle.addEventListener('click',()=>openSearch(!searchPanel.classList.contains('open')));
+      search.addEventListener('keydown',event=>{if(event.key==='Escape')openSearch(false);});
+      total.textContent=String(cards.length);
+      journals.textContent=String(document.querySelectorAll('.journal-tag').length);
+      apply();
+      const top=document.getElementById('back-to-top');
+      const nav=Array.from(document.querySelectorAll('.sticky-nav-links a'));
+      const sections=nav.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+      const refresh=()=>{
+        top.hidden=window.scrollY<500;
+        const offset=document.getElementById('sticky-nav').getBoundingClientRect().height+25;
+        let current='home';
+        for(const section of sections){if(section.getBoundingClientRect().top<=offset)current=section.id;}
+        if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-8)current='contact';
+        nav.forEach(a=>{if(a.hash==='#'+current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+      };
+      window.addEventListener('scroll',refresh,{passive:true});
+      window.addEventListener('resize',refresh);
+      top.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+      refresh();
+    })();
+</script>
 
 </body>
 </html>
