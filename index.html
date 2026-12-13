@@ -162,7 +162,126 @@
       #back-to-top{bottom:14px;right:14px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+
+    /* A unified mathematical editorial palette */
+    :root {
+      --navy:#0c192b; --navy-light:#112138; --navy-card:#112138;
+      --offwhite:#f5f1e7; --offwhite-muted:#c1cad5; --gold:#d4b66f;
+      --gold-light:#ead39b; --gold-border:#d4b66f66; --line:#c1cad526;
+      --radius:9px; --max-width:1140px;
+    }
+    body{font-size:16px;line-height:1.72}
+    #sticky-nav{background:#0c192bfa}
+    .sticky-nav-container{min-height:69px}
+    .sticky-nav-links{gap:20px}
+    .sticky-nav-links a{position:relative;padding:8px 0}
+    .sticky-nav-links a[aria-current="location"]::after{content:"";height:1px;background:var(--gold);position:absolute;bottom:2px;left:0;right:0}
+    header{padding:78px 0 38px;background:radial-gradient(ellipse at 82% 40%,#162b43 0%,transparent 49%),var(--navy);border-bottom:1px solid var(--gold-border)}
+    .hero-wrapper{grid-template-columns:minmax(0,1fr) 310px;gap:46px}
+    .hero-kicker{font-size:.74rem;letter-spacing:.15em}
+    .hero-name{font-size:clamp(3.4rem,6.4vw,5.3rem);line-height:1.02;margin:15px 0 15px}
+    .hero-subtitle{font-size:.98rem}
+    .hero-desc{max-width:640px}
+    .hero-image-container{justify-content:center}
+    .portrait-frame{width:min(100%,310px);aspect-ratio:1;display:grid;place-items:center;position:relative;isolation:isolate}
+    .hero-geometry{position:absolute;inset:0;width:100%;height:100%;color:var(--gold);z-index:-1}
+    .hero-image{width:76%;height:76%;padding:4px;border:1px solid var(--gold);box-shadow:0 12px 36px #0004;background:var(--navy)}
+    .primary-action,.secondary-action{border-radius:5px}
+    .secondary-action{background:transparent}
+    .academic-bar{margin-top:40px;padding-top:24px}
+    .stat-value{font-size:2.15rem}
+    .profile-links a{background:transparent;border-radius:4px}
+    main{padding-top:59px}
+    section{margin-bottom:64px}
+    .section-heading{font-size:clamp(2.1rem,3.7vw,2.9rem);line-height:1.1}
+    .section-rule{width:60px;margin:14px 0 24px;background:linear-gradient(90deg,var(--gold),#d4b66f30)}
+    .section-divider{margin-bottom:59px}
+    .section-intro{max-width:800px;line-height:1.75}
+    .interest-card,.highlight-card,.timeline-item,.supervision-card{background:var(--navy-card);box-shadow:none;border:1px solid var(--line);border-radius:var(--radius)}
+    .interest-card{position:relative;padding:24px;border-left:2px solid var(--gold-border)}
+    .interest-index{position:absolute;right:20px;top:20px;font-size:.72rem;color:var(--offwhite-muted);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+    .interest-symbol{padding-right:34px;font:400 1.5rem/1.35 Georgia,serif;min-height:32px;color:var(--gold-light)}
+    .interest-title,.supervision-title,.timeline-title{font-size:1.42rem}
+    .interest-desc,.supervision-desc,.timeline-desc{font-size:.92rem}
+    .supervision-card{border-left:2px solid var(--gold);background:var(--navy-card)}
+    .supervision-icon{font-size:1.6rem}
+    .highlights-grid{gap:20px}
+    .highlight-card{padding:24px;gap:11px}
+    .highlight-card h3{font-size:1.52rem}
+    .highlight-card .highlight-journal{color:var(--gold-light);font-size:.76rem}
+    .research-figure{margin:2px 0 0;background:var(--navy);border:1px solid var(--line);border-radius:5px;padding:8px 10px 10px}
+    .research-figure svg{width:100%;height:auto;display:block}
+    .research-figure figcaption{font-size:.73rem;line-height:1.45;color:var(--offwhite-muted);border-top:1px solid var(--line);padding:8px 5px 0}
+    .research-figure .axis{stroke:#c1cad57d;stroke-width:1}
+    .research-figure .diagram-grid{stroke:#c1cad512;stroke-width:.8}
+    .diagram-primary{stroke:var(--gold-light);stroke-width:1.9;fill:none;stroke-linejoin:round}
+    .diagram-secondary{stroke:var(--gold);stroke-width:1.15;fill:none;opacity:.65}
+    .diagram-vector{stroke:var(--gold-light);stroke-width:1.2;stroke-dasharray:3 3}
+    .diagram-dashed{stroke:var(--gold);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
+    .diagram-dot{fill:var(--gold-light)}
+    .diagram-inside-dot{fill:var(--gold);opacity:.8}
+    .diagram-faint-dot{fill:var(--offwhite-muted);opacity:.4}
+    .diagram-label,.diagram-accent{font-family:var(--sans);font-size:10px;fill:var(--offwhite-muted)}
+    .diagram-accent{fill:var(--gold-light);font-size:11px}
+    .domain-shape{stroke:var(--gold-light);stroke-width:1.4;fill:#d4b66f12}
+    .diagram-shell{fill:#d4b66f08}
+    .math-line{font-size:1.16rem;background:transparent;border-left:1px solid var(--gold-border);padding:5px 10px}
+    .highlight-card a{padding-top:6px}
+    .pub-title{font-size:1.28rem}
+    .pub-card{padding:18px 1px;gap:24px}
+    .pub-group-heading{display:flex;align-items:center;gap:18px;font:600 1.8rem/1.25 var(--serif);color:var(--gold-light);padding:22px 0 2px}
+    .year-rule{height:1px;background:var(--gold-border);flex:1}
+    .pub-group-heading:first-child{padding-top:15px}
+    .pub-list{border-top:0}
+    .pub-year-badge{display:none}
+    .filter-btn{min-height:40px}
+    .journal-tag{background:transparent;padding:9px 12px}
+    .timeline-item{padding:21px 24px}
+    footer{background:var(--navy);padding:43px 0 48px}
+    .contact-note{color:var(--offwhite-muted);max-width:600px;font-size:.93rem}
+    .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+    .footer-links{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    @media(max-width:850px){
+      .sticky-nav-container{min-height:0}
+      .sticky-nav-links{gap:10px 16px}
+      header{padding:48px 0 30px}
+      .hero-wrapper{grid-template-columns:minmax(0,1fr) 220px;gap:22px}
+      .hero-name{font-size:clamp(2.9rem,6.2vw,4.3rem)}
+      .highlight-card{padding:18px}
+    }
+    @media(max-width:600px){
+      .sticky-nav-container{gap:3px;flex-direction:column;align-items:stretch;padding-top:9px;padding-bottom:4px}
+      .sticky-nav-brand{font-size:1.24rem}
+      .sticky-nav-links{flex-wrap:nowrap;gap:16px;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px}
+      .sticky-nav-links a{white-space:nowrap;flex-shrink:0;font-size:.77rem}
+      html{scroll-padding-top:96px}
+      header{padding:29px 0 31px}
+      .hero-wrapper{display:flex;flex-direction:column-reverse;gap:14px}
+      .hero-image-container{align-self:center;width:208px;align-items:center}
+      .portrait-frame{width:208px}
+      .hero-name{font-size:clamp(2.8rem,10.8vw,4rem)}
+      .hero-kicker{font-size:.67rem}
+      .hero-actions{margin-top:20px}
+      .academic-bar{margin-top:28px;padding-top:20px}
+      main{padding-top:37px}
+      section{margin-bottom:42px}
+      .section-divider{margin-bottom:39px}
+      .interest-card,.highlight-card,.timeline-item,.supervision-card{padding:18px}
+      .pub-card{gap:8px;padding:16px 0}
+      .pub-group-heading{padding-top:19px}
+      .research-figure{padding:7px}
+      .stat-label{font-size:.69rem}
+      .contact-actions a{font-size:.8rem}
+    }
+    @media print{
+      :root{color-scheme:light;--navy:#fff;--navy-card:#fff;--offwhite:#111;--offwhite-muted:#333;--gold:#725719;--gold-light:#725719;--gold-border:#aaa;--line:#ddd}
+      #sticky-nav,#back-to-top,.hero-geometry,.hero-actions,.publication-search,.filter-row,.contact-actions{display:none!important}
+      header,footer{background:#fff;padding:12px 0}
+      .pub-card,.highlight-card,.interest-card{break-inside:avoid}
+      .hero-name{font-size:36pt}
+    }
+
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#research">Skip to main content</a>
@@ -188,18 +307,19 @@
     <div class="container">
       <div class="hero-wrapper">
         <div class="hero-text">
-          <p class="hero-kicker">Mathematical analysis · Partial differential equations</p>
+          <p class="hero-kicker">Analysis &amp; Partial Differential Equations</p>
           <h1 class="hero-name">Nabil <span>Chems Eddine</span></h1>
           <p class="hero-subtitle">Mathematician · PhD in Mathematical Analysis and Applications</p>
-          <p class="hero-desc">My research explores the interplay between anisotropic functional spaces, critical nonlinearities and variational structures in partial differential equations. I also study spectral stability and directional effects in fractional evolution systems.</p>
+          <p class="hero-desc">I study nonlinear partial differential equations through functional analysis, variational methods and the geometry of anisotropic spaces. My research focuses on compactness, critical growth, multiplicity and spectral stability.</p>
           <div class="hero-actions">
             <a class="primary-action" href="#publications">Explore publications</a>
             <a class="secondary-action" href="mailto:nabil.chemseddine@um5r.ac.ma">Academic contact</a>
           </div>
         </div>
         <div class="hero-image-container">
+          <div class="portrait-frame"><svg class="hero-geometry" viewBox="0 0 340 340" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-width=".8"><circle cx="170" cy="170" r="112" opacity=".4"/><circle cx="170" cy="170" r="129" opacity=".4"/><circle cx="170" cy="170" r="147" opacity=".4"/><circle cx="170" cy="170" r="164" opacity=".4"/><ellipse cx="170" cy="170" rx="164" ry="86" transform="rotate(0 170 170)" opacity=".24"/><ellipse cx="170" cy="170" rx="164" ry="86" transform="rotate(30 170 170)" opacity=".24"/><ellipse cx="170" cy="170" rx="164" ry="86" transform="rotate(60 170 170)" opacity=".24"/><ellipse cx="170" cy="170" rx="164" ry="86" transform="rotate(90 170 170)" opacity=".24"/><ellipse cx="170" cy="170" rx="164" ry="86" transform="rotate(120 170 170)" opacity=".24"/><ellipse cx="170" cy="170" rx="164" ry="86" transform="rotate(150 170 170)" opacity=".24"/></g><g fill="currentColor"><circle cx="317.00" cy="170.00" r="2.4"/><circle cx="273.94" cy="273.94" r="2.4"/><circle cx="170.00" cy="317.00" r="2.4"/><circle cx="66.06" cy="273.94" r="2.4"/><circle cx="23.00" cy="170.00" r="2.4"/><circle cx="66.06" cy="66.06" r="2.4"/><circle cx="170.00" cy="23.00" r="2.4"/><circle cx="273.94" cy="66.06" r="2.4"/></g></svg>
           <img src="profile-new.webp" alt="Nabil Chems Eddine" class="hero-image" width="236" height="236" />
-          <p class="portrait-caption">Mathematical analysis &amp; PDEs</p>
+          </div>
         </div>
       </div>
       <div class="academic-bar">
@@ -226,31 +346,31 @@
       <section id="research" class="anim-section">
         <h2 class="section-heading">Research Interests</h2>
         <span class="section-rule" aria-hidden="true"></span>
-        <p class="section-intro">My work connects functional analysis and nonlinear PDEs, with particular emphasis on compactness, critical phenomena and the existence and multiplicity of solutions.</p>
+        <p class="section-intro">My research is organized around four interconnected themes, from the structure of function spaces to the analysis of nonlinear equations.</p>
 
         <div class="interests-grid">
-          <div class="interest-card">
-            <div class="interest-symbol" aria-hidden="true">𝓛</div>
+          <div class="interest-card"><span class="interest-index" aria-hidden="true">01</span>
+            <div class="interest-symbol" aria-hidden="true">−div A(x, ∇u)</div>
             <div class="interest-title">Nonlinear Elliptic PDEs</div>
             <p class="interest-desc">
               Existence, multiplicity, and qualitative analysis of nonlinear elliptic equations and systems, with emphasis on critical growth and Kirchhoff-type phenomena.
             </p>
           </div>
-          <div class="interest-card">
-            <div class="interest-symbol" aria-hidden="true">W<sup>1, p(·)</sup></div>
+          <div class="interest-card"><span class="interest-index" aria-hidden="true">02</span>
+            <div class="interest-symbol" aria-hidden="true">W<sup>1, p⃗(·)</sup></div>
             <div class="interest-title">Anisotropic Sobolev Spaces</div>
             <p class="interest-desc">
               Variable-exponent and anisotropic Sobolev frameworks, compact embeddings, trace phenomena, Hölder regularity, and concentration–compactness principles.
             </p>
           </div>
-          <div class="interest-card">
+          <div class="interest-card"><span class="interest-index" aria-hidden="true">03</span>
             <div class="interest-symbol" aria-hidden="true">Φ′(u) = 0</div>
             <div class="interest-title">Variational Methods</div>
             <p class="interest-desc">
               Critical point theory, mountain-pass geometry, Nehari-type constraints, genus arguments, and min–max techniques for nonlinear energy functionals.
             </p>
           </div>
-          <div class="interest-card">
+          <div class="interest-card"><span class="interest-index" aria-hidden="true">04</span>
             <div class="interest-symbol" aria-hidden="true">M(ρ(u))</div>
             <div class="interest-title">Nonlocal &amp; Double-Phase Problems</div>
             <p class="interest-desc">
@@ -278,34 +398,34 @@
         <p class="eyebrow">Selected published research</p>
         <h2 class="section-heading">Mathematical Contributions</h2>
         <span class="section-rule" aria-hidden="true"></span>
-        <p class="section-intro">Four recent papers illustrate how compactness, variational methods and spectral analysis address distinct mathematical questions.</p>
+        <p class="section-intro">Selected publications illustrate the connections between functional analysis, nonlinear variational problems and spectral methods. The accompanying figures are schematic mathematical illustrations, not figures or quantitative results from the papers.</p>
         <div class="highlights-grid">
           <article class="highlight-card">
             <p class="highlight-journal">Fractional Calculus and Applied Analysis · 2026</p>
             <h3>Critical anisotropic embeddings</h3>
-            <div class="math-line">W<sup>1, p⃗(·)</sup>(Ω) ↪ L<sup>q(·)</sup>(Ω)</div>
-            <p>Establishes critical embeddings at the harmonic-mean scale under quantitative assumptions, with compactness criteria and a concentration–compactness principle for anisotropic elliptic problems.</p>
+            <figure class="research-figure"><svg viewBox="0 0 320 158" role="img" aria-label="Concentric elliptical level sets of x squared plus four y squared." xmlns="http://www.w3.org/2000/svg"><line x1="22" y1="17" x2="22" y2="138" class="diagram-grid"/><line x1="46" y1="17" x2="46" y2="138" class="diagram-grid"/><line x1="70" y1="17" x2="70" y2="138" class="diagram-grid"/><line x1="94" y1="17" x2="94" y2="138" class="diagram-grid"/><line x1="118" y1="17" x2="118" y2="138" class="diagram-grid"/><line x1="142" y1="17" x2="142" y2="138" class="diagram-grid"/><line x1="166" y1="17" x2="166" y2="138" class="diagram-grid"/><line x1="190" y1="17" x2="190" y2="138" class="diagram-grid"/><line x1="214" y1="17" x2="214" y2="138" class="diagram-grid"/><line x1="238" y1="17" x2="238" y2="138" class="diagram-grid"/><line x1="262" y1="17" x2="262" y2="138" class="diagram-grid"/><line x1="286" y1="17" x2="286" y2="138" class="diagram-grid"/><line x1="22" y1="17" x2="298" y2="17" class="diagram-grid"/><line x1="22" y1="41" x2="298" y2="41" class="diagram-grid"/><line x1="22" y1="65" x2="298" y2="65" class="diagram-grid"/><line x1="22" y1="89" x2="298" y2="89" class="diagram-grid"/><line x1="22" y1="113" x2="298" y2="113" class="diagram-grid"/><line x1="22" y1="137" x2="298" y2="137" class="diagram-grid"/><line x1="26" y1="79" x2="294" y2="79" class="axis"/><line x1="160" y1="13" x2="160" y2="139" class="axis"/><ellipse cx="160" cy="79" rx="36" ry="18" class="diagram-secondary"/><ellipse cx="160" cy="79" rx="72" ry="36" class="diagram-secondary"/><ellipse cx="160" cy="79" rx="108" ry="54" class="diagram-primary"/><circle cx="160" cy="79" r="3" class="diagram-dot"/><line x1="160" y1="79" x2="268" y2="79" class="diagram-vector"/><line x1="160" y1="79" x2="160" y2="25" class="diagram-vector"/><text x="283" y="73" class="diagram-label" text-anchor="start">x₁</text><text x="168" y="17" class="diagram-label" text-anchor="start">x₂</text><text x="269" y="93" class="diagram-label" text-anchor="start">a</text><text x="170" y="36" class="diagram-label" text-anchor="start">b</text><text x="24" y="151" class="diagram-label" text-anchor="start">Elliptic level sets</text></svg><figcaption>Model level sets: x₁² + 4x₂² = constant.</figcaption></figure><div class="math-line">W<sup>1, p⃗(·)</sup>(Ω) ↪ L<sup>q(·)</sup>(Ω)</div>
+            <p>Research on anisotropic variable-exponent Sobolev spaces, embedding properties and their application to elliptic equations with critical growth.</p>
             <a href="https://doi.org/10.1007/s13540-026-00591-w" target="_blank" rel="noopener noreferrer">Read the paper ↗</a>
           </article>
           <article class="highlight-card">
             <p class="highlight-journal">Journal of Mathematical Analysis and Applications · 2027</p>
             <h3>Low-energy symmetric minimax theory</h3>
-            <div class="math-line">0 &lt; J(u) &lt; Λ<sub>*</sub></div>
-            <p>Localizes symmetric minimax and deformation arguments to an energy window with Palais–Smale compactness, combining genus and pseudo-index methods.</p>
-            <a href="https://doi.org/10.1016/j.jmaa.2026.131090" target="_blank" rel="noopener noreferrer">Read the paper ↗</a>
+            <figure class="research-figure"><svg viewBox="0 0 320 158" role="img" aria-label="Double-well energy J(x)=(x squared minus one) squared, with a horizontal level below the central barrier." xmlns="http://www.w3.org/2000/svg"><line x1="22" y1="17" x2="22" y2="138" class="diagram-grid"/><line x1="46" y1="17" x2="46" y2="138" class="diagram-grid"/><line x1="70" y1="17" x2="70" y2="138" class="diagram-grid"/><line x1="94" y1="17" x2="94" y2="138" class="diagram-grid"/><line x1="118" y1="17" x2="118" y2="138" class="diagram-grid"/><line x1="142" y1="17" x2="142" y2="138" class="diagram-grid"/><line x1="166" y1="17" x2="166" y2="138" class="diagram-grid"/><line x1="190" y1="17" x2="190" y2="138" class="diagram-grid"/><line x1="214" y1="17" x2="214" y2="138" class="diagram-grid"/><line x1="238" y1="17" x2="238" y2="138" class="diagram-grid"/><line x1="262" y1="17" x2="262" y2="138" class="diagram-grid"/><line x1="286" y1="17" x2="286" y2="138" class="diagram-grid"/><line x1="22" y1="17" x2="298" y2="17" class="diagram-grid"/><line x1="22" y1="41" x2="298" y2="41" class="diagram-grid"/><line x1="22" y1="65" x2="298" y2="65" class="diagram-grid"/><line x1="22" y1="89" x2="298" y2="89" class="diagram-grid"/><line x1="22" y1="113" x2="298" y2="113" class="diagram-grid"/><line x1="22" y1="137" x2="298" y2="137" class="diagram-grid"/><line x1="25" y1="124" x2="298" y2="124" class="axis"/><line x1="160" y1="12" x2="160" y2="136" class="axis"/><line x1="25" y1="90.45" x2="298" y2="90.45" class="diagram-dashed"/><path d="M38.64,37.56 L40.16,45.28 L41.67,52.55 L43.19,59.39 L44.71,65.79 L46.23,71.79 L47.74,77.39 L49.26,82.60 L50.78,87.44 L52.29,91.91 L53.81,96.04 L55.33,99.83 L56.84,103.30 L58.36,106.45 L59.88,109.30 L61.39,111.87 L62.91,114.15 L64.43,116.16 L65.95,117.92 L67.46,119.44 L68.98,120.71 L70.50,121.77 L72.01,122.60 L73.53,123.24 L75.05,123.67 L76.56,123.92 L78.08,124.00 L79.60,123.91 L81.12,123.66 L82.63,123.26 L84.15,122.73 L85.67,122.06 L87.18,121.27 L88.70,120.37 L90.22,119.36 L91.73,118.25 L93.25,117.06 L94.77,115.78 L96.29,114.42 L97.80,113.00 L99.32,111.52 L100.84,109.98 L102.35,108.39 L103.87,106.77 L105.39,105.11 L106.91,103.43 L108.42,101.72 L109.94,100.00 L111.46,98.26 L112.97,96.53 L114.49,94.79 L116.01,93.06 L117.52,91.34 L119.04,89.64 L120.56,87.96 L122.08,86.31 L123.59,84.68 L125.11,83.09 L126.63,81.54 L128.14,80.02 L129.66,78.56 L131.18,77.14 L132.69,75.78 L134.21,74.47 L135.73,73.22 L137.25,72.03 L138.76,70.91 L140.28,69.85 L141.80,68.86 L143.31,67.95 L144.83,67.10 L146.35,66.34 L147.86,65.64 L149.38,65.03 L150.90,64.49 L152.41,64.04 L153.93,63.67 L155.45,63.38 L156.97,63.17 L158.48,63.04 L160.00,63.00 L161.52,63.04 L163.03,63.17 L164.55,63.38 L166.07,63.67 L167.59,64.04 L169.10,64.49 L170.62,65.03 L172.14,65.64 L173.65,66.34 L175.17,67.10 L176.69,67.95 L178.20,68.86 L179.72,69.85 L181.24,70.91 L182.75,72.03 L184.27,73.22 L185.79,74.47 L187.31,75.78 L188.82,77.14 L190.34,78.56 L191.86,80.02 L193.37,81.54 L194.89,83.09 L196.41,84.68 L197.93,86.31 L199.44,87.96 L200.96,89.64 L202.48,91.34 L203.99,93.06 L205.51,94.79 L207.03,96.53 L208.54,98.26 L210.06,100.00 L211.58,101.72 L213.09,103.43 L214.61,105.11 L216.13,106.77 L217.65,108.39 L219.16,109.98 L220.68,111.52 L222.20,113.00 L223.71,114.42 L225.23,115.78 L226.75,117.06 L228.26,118.25 L229.78,119.36 L231.30,120.37 L232.82,121.27 L234.33,122.06 L235.85,122.73 L237.37,123.26 L238.88,123.66 L240.40,123.91 L241.92,124.00 L243.44,123.92 L244.95,123.67 L246.47,123.24 L247.99,122.60 L249.50,121.77 L251.02,120.71 L252.54,119.44 L254.05,117.92 L255.57,116.16 L257.09,114.15 L258.61,111.87 L260.12,109.30 L261.64,106.45 L263.16,103.30 L264.67,99.83 L266.19,96.04 L267.71,91.91 L269.22,87.44 L270.74,82.60 L272.26,77.39 L273.78,71.79 L275.29,65.79 L276.81,59.39 L278.33,52.55 L279.84,45.28 L281.36,37.56" class="diagram-primary"/><circle cx="78" cy="124" r="4" class="diagram-dot"/><circle cx="242" cy="124" r="4" class="diagram-dot"/><circle cx="160" cy="63" r="3" class="diagram-dot"/><text x="27" y="85" class="diagram-accent" text-anchor="start">c</text><text x="76" y="139" class="diagram-label" text-anchor="middle">−1</text><text x="160" y="139" class="diagram-label" text-anchor="middle">0</text><text x="242" y="139" class="diagram-label" text-anchor="middle">1</text><text x="285" y="119" class="diagram-label" text-anchor="start">t</text><text x="168" y="18" class="diagram-label" text-anchor="start">J</text><text x="24" y="151" class="diagram-label" text-anchor="start">A model energy landscape</text></svg><figcaption>Model double well: J(t) = (t² − 1)², with 0 &lt; c &lt; 1.</figcaption></figure><div class="math-line">J′(u) = 0</div>
+            <p>A low-energy genus approach to multiplicity in multiwell variational problems below a concentration–compactness threshold.</p>
+            <a href="https://www.sciencedirect.com/science/article/abs/pii/S0022247X2600702X?via%3Dihub" target="_blank" rel="noopener noreferrer">Read the paper ↗</a>
           </article>
           <article class="highlight-card">
             <p class="highlight-journal">Communications in Analysis and Mechanics · 2026</p>
             <h3>Critical bi-nonlocal elliptic equations</h3>
-            <div class="math-line">M(ρ(u)) · 𝓛(u)</div>
+            <figure class="research-figure"><svg viewBox="0 0 320 158" role="img" aria-label="A domain with two distinct points linked by an integral interaction, illustrating nonlocal dependence." xmlns="http://www.w3.org/2000/svg"><line x1="22" y1="17" x2="22" y2="138" class="diagram-grid"/><line x1="46" y1="17" x2="46" y2="138" class="diagram-grid"/><line x1="70" y1="17" x2="70" y2="138" class="diagram-grid"/><line x1="94" y1="17" x2="94" y2="138" class="diagram-grid"/><line x1="118" y1="17" x2="118" y2="138" class="diagram-grid"/><line x1="142" y1="17" x2="142" y2="138" class="diagram-grid"/><line x1="166" y1="17" x2="166" y2="138" class="diagram-grid"/><line x1="190" y1="17" x2="190" y2="138" class="diagram-grid"/><line x1="214" y1="17" x2="214" y2="138" class="diagram-grid"/><line x1="238" y1="17" x2="238" y2="138" class="diagram-grid"/><line x1="262" y1="17" x2="262" y2="138" class="diagram-grid"/><line x1="286" y1="17" x2="286" y2="138" class="diagram-grid"/><line x1="22" y1="17" x2="298" y2="17" class="diagram-grid"/><line x1="22" y1="41" x2="298" y2="41" class="diagram-grid"/><line x1="22" y1="65" x2="298" y2="65" class="diagram-grid"/><line x1="22" y1="89" x2="298" y2="89" class="diagram-grid"/><line x1="22" y1="113" x2="298" y2="113" class="diagram-grid"/><line x1="22" y1="137" x2="298" y2="137" class="diagram-grid"/><path d="M57 80 C40 39 91 13 141 33 C174 9 232 20 251 52 C285 74 261 125 222 129 C174 147 147 113 112 132 C79 141 40 116 57 80Z" class="domain-shape"/><path d="M105 79 Q160 24 221 89" class="diagram-dashed"/><path d="M105 79 Q164 130 221 89" class="diagram-secondary"/><path d="M105 79 Q137 55 160 66" class="diagram-secondary"/><circle cx="105" cy="79" r="5" class="diagram-dot"/><circle cx="221" cy="89" r="5" class="diagram-dot"/><circle cx="160" cy="66" r="2.5" class="diagram-faint-dot"/><circle cx="91" cy="108" r="2" class="diagram-faint-dot"/><circle cx="189" cy="48" r="2" class="diagram-faint-dot"/><text x="91" y="73" class="diagram-accent" text-anchor="start">x</text><text x="229" y="85" class="diagram-accent" text-anchor="start">y</text><text x="260" y="44" class="diagram-accent" text-anchor="start">Ω</text><text x="24" y="151" class="diagram-label" text-anchor="start">Interaction across the domain</text></svg><figcaption>Schematic: dependence on values throughout Ω.</figcaption></figure><div class="math-line">M(ρ(u)) · 𝓛(u)</div>
             <p>Studies compactness and multiplicity for critical anisotropic Schrödinger–Kirchhoff equations with an additional nonlocal reaction, using monotonicity and variational methods.</p>
             <a href="https://www.aimspress.com/article/doi/10.3934/cam.2026035" target="_blank" rel="noopener noreferrer">Read the paper ↗</a>
           </article>
           <article class="highlight-card">
             <p class="highlight-journal">Applied Mathematics and Computation · 2027</p>
             <h3>Directional stability in fractional systems</h3>
-            <div class="math-line">M<sub>k</sub> = J − diag(kᵀA₁k, kᵀA₂k)</div>
-            <p>Characterizes linear instability thresholds via Fourier modes, with a high-frequency exclusion bound reducing the search for the first unstable direction to finitely many modes below a prescribed order.</p>
+            <figure class="research-figure"><svg viewBox="0 0 320 158" role="img" aria-label="Integer Fourier modes and an illustrative anisotropic quadratic shell; highlighted points are a symmetric pair." xmlns="http://www.w3.org/2000/svg"><line x1="29" y1="78" x2="293" y2="78" class="axis"/><line x1="160" y1="13" x2="160" y2="140" class="axis"/><ellipse cx="160" cy="78" rx="84" ry="45" class="diagram-primary diagram-shell"/><ellipse cx="160" cy="78" rx="48" ry="25.714" class="diagram-dashed"/><circle cx="55" cy="132" r="2.2" class="diagram-faint-dot"/><circle cx="55" cy="114" r="2.2" class="diagram-faint-dot"/><circle cx="55" cy="96" r="2.2" class="diagram-faint-dot"/><circle cx="55" cy="78" r="2.2" class="diagram-faint-dot"/><circle cx="55" cy="60" r="2.2" class="diagram-faint-dot"/><circle cx="55" cy="42" r="2.2" class="diagram-faint-dot"/><circle cx="55" cy="24" r="2.2" class="diagram-faint-dot"/><circle cx="76" cy="132" r="2.2" class="diagram-faint-dot"/><circle cx="76" cy="114" r="2.2" class="diagram-faint-dot"/><circle cx="76" cy="96" r="2.2" class="diagram-faint-dot"/><circle cx="76" cy="78" r="2.2" class="diagram-inside-dot"/><circle cx="76" cy="60" r="2.2" class="diagram-faint-dot"/><circle cx="76" cy="42" r="2.2" class="diagram-faint-dot"/><circle cx="76" cy="24" r="2.2" class="diagram-faint-dot"/><circle cx="97" cy="132" r="2.2" class="diagram-faint-dot"/><circle cx="97" cy="114" r="2.2" class="diagram-faint-dot"/><circle cx="97" cy="96" r="4.2" class="diagram-dot"/><circle cx="97" cy="78" r="2.2" class="diagram-inside-dot"/><circle cx="97" cy="60" r="2.2" class="diagram-inside-dot"/><circle cx="97" cy="42" r="2.2" class="diagram-faint-dot"/><circle cx="97" cy="24" r="2.2" class="diagram-faint-dot"/><circle cx="118" cy="132" r="2.2" class="diagram-faint-dot"/><circle cx="118" cy="114" r="2.2" class="diagram-inside-dot"/><circle cx="118" cy="96" r="2.2" class="diagram-inside-dot"/><circle cx="118" cy="78" r="2.2" class="diagram-inside-dot"/><circle cx="118" cy="60" r="2.2" class="diagram-inside-dot"/><circle cx="118" cy="42" r="2.2" class="diagram-inside-dot"/><circle cx="118" cy="24" r="2.2" class="diagram-faint-dot"/><circle cx="139" cy="132" r="2.2" class="diagram-faint-dot"/><circle cx="139" cy="114" r="2.2" class="diagram-inside-dot"/><circle cx="139" cy="96" r="2.2" class="diagram-inside-dot"/><circle cx="139" cy="78" r="2.2" class="diagram-inside-dot"/><circle cx="139" cy="60" r="2.2" class="diagram-inside-dot"/><circle cx="139" cy="42" r="2.2" class="diagram-inside-dot"/><circle cx="139" cy="24" r="2.2" class="diagram-faint-dot"/><circle cx="160" cy="132" r="2.2" class="diagram-faint-dot"/><circle cx="160" cy="114" r="2.2" class="diagram-inside-dot"/><circle cx="160" cy="96" r="2.2" class="diagram-inside-dot"/><circle cx="160" cy="78" r="2.2" class="diagram-inside-dot"/><circle cx="160" cy="60" r="2.2" class="diagram-inside-dot"/><circle cx="160" cy="42" r="2.2" class="diagram-inside-dot"/><circle cx="160" cy="24" r="2.2" class="diagram-faint-dot"/><circle cx="181" cy="132" r="2.2" class="diagram-faint-dot"/><circle cx="181" cy="114" r="2.2" class="diagram-inside-dot"/><circle cx="181" cy="96" r="2.2" class="diagram-inside-dot"/><circle cx="181" cy="78" r="2.2" class="diagram-inside-dot"/><circle cx="181" cy="60" r="2.2" class="diagram-inside-dot"/><circle cx="181" cy="42" r="2.2" class="diagram-inside-dot"/><circle cx="181" cy="24" r="2.2" class="diagram-faint-dot"/><circle cx="202" cy="132" r="2.2" class="diagram-faint-dot"/><circle cx="202" cy="114" r="2.2" class="diagram-inside-dot"/><circle cx="202" cy="96" r="2.2" class="diagram-inside-dot"/><circle cx="202" cy="78" r="2.2" class="diagram-inside-dot"/><circle cx="202" cy="60" r="2.2" class="diagram-inside-dot"/><circle cx="202" cy="42" r="2.2" class="diagram-inside-dot"/><circle cx="202" cy="24" r="2.2" class="diagram-faint-dot"/><circle cx="223" cy="132" r="2.2" class="diagram-faint-dot"/><circle cx="223" cy="114" r="2.2" class="diagram-faint-dot"/><circle cx="223" cy="96" r="2.2" class="diagram-inside-dot"/><circle cx="223" cy="78" r="2.2" class="diagram-inside-dot"/><circle cx="223" cy="60" r="4.2" class="diagram-dot"/><circle cx="223" cy="42" r="2.2" class="diagram-faint-dot"/><circle cx="223" cy="24" r="2.2" class="diagram-faint-dot"/><circle cx="244" cy="132" r="2.2" class="diagram-faint-dot"/><circle cx="244" cy="114" r="2.2" class="diagram-faint-dot"/><circle cx="244" cy="96" r="2.2" class="diagram-faint-dot"/><circle cx="244" cy="78" r="2.2" class="diagram-inside-dot"/><circle cx="244" cy="60" r="2.2" class="diagram-faint-dot"/><circle cx="244" cy="42" r="2.2" class="diagram-faint-dot"/><circle cx="244" cy="24" r="2.2" class="diagram-faint-dot"/><circle cx="265" cy="132" r="2.2" class="diagram-faint-dot"/><circle cx="265" cy="114" r="2.2" class="diagram-faint-dot"/><circle cx="265" cy="96" r="2.2" class="diagram-faint-dot"/><circle cx="265" cy="78" r="2.2" class="diagram-faint-dot"/><circle cx="265" cy="60" r="2.2" class="diagram-faint-dot"/><circle cx="265" cy="42" r="2.2" class="diagram-faint-dot"/><circle cx="265" cy="24" r="2.2" class="diagram-faint-dot"/><text x="290" y="72" class="diagram-label" text-anchor="start">k₁</text><text x="169" y="18" class="diagram-label" text-anchor="start">k₂</text><text x="24" y="151" class="diagram-label" text-anchor="start">Anisotropic Fourier-mode geometry</text></svg><figcaption>Illustrative quadratic shells on an integer lattice.</figcaption></figure><div class="math-line">kᵀA<sub>i</sub>k, &nbsp; k ∈ ℤ<sup>d</sup></div>
+            <p>Analysis of linear instability thresholds and directional mode selection in anisotropic Caputo reaction–diffusion systems.</p>
             <a href="https://doi.org/10.1016/j.amc.2026.130370" target="_blank" rel="noopener noreferrer">Read the paper ↗</a>
           </article>
         </div>
@@ -344,6 +464,7 @@
         <p id="publication-empty" hidden>No matching publications. Try another keyword or year.</p>
         <div class="pub-list" id="pub-list">
 
+          <h3 class="pub-group-heading" data-group-year="2027"><span>2027</span><span aria-hidden="true" class="year-rule"></span></h3>
           <div class="pub-card" data-year="2027">
             <div class="pub-body">
               <a class="pub-title" href="https://www.sciencedirect.com/science/article/abs/pii/S0022247X2600702X?via%3Dihub" target="_blank" rel="noopener noreferrer">
@@ -376,6 +497,7 @@
             </div>
           </div>
 
+          <h3 class="pub-group-heading" data-group-year="2026"><span>2026</span><span aria-hidden="true" class="year-rule"></span></h3>
           <div class="pub-card" data-year="2026">
             <div class="pub-body">
               <a class="pub-title" href="https://www.aimspress.com/article/doi/10.3934/cam.2026035" target="_blank" rel="noopener noreferrer">
@@ -424,6 +546,7 @@
             </div>
           </div>
 
+          <h3 class="pub-group-heading" data-group-year="2025"><span>2025</span><span aria-hidden="true" class="year-rule"></span></h3>
           <div class="pub-card" data-year="2025">
             <div class="pub-body">
               <a class="pub-title" href="https://link.springer.com/article/10.1007/s12220-025-02166-2" target="_blank" rel="noopener noreferrer">
@@ -488,6 +611,7 @@
             </div>
           </div>
 
+          <h3 class="pub-group-heading" data-group-year="2024"><span>2024</span><span aria-hidden="true" class="year-rule"></span></h3>
           <div class="pub-card" data-year="2024">
             <div class="pub-body">
               <a class="pub-title" href="https://www.degruyterbrill.com/document/doi/10.1515/dema-2024-0079/html" target="_blank" rel="noopener noreferrer">
@@ -552,6 +676,7 @@
             </div>
           </div>
 
+          <h3 class="pub-group-heading" data-group-year="2023"><span>2023</span><span aria-hidden="true" class="year-rule"></span></h3>
           <div class="pub-card" data-year="2023">
             <div class="pub-body">
               <a class="pub-title" href="https://www.tandfonline.com/doi/abs/10.1080/00036811.2021.1979223" target="_blank" rel="noopener noreferrer">
@@ -632,6 +757,7 @@
             </div>
           </div>
 
+          <h3 class="pub-group-heading" data-group-year="2022"><span>2022</span><span aria-hidden="true" class="year-rule"></span></h3>
           <div class="pub-card" data-year="2022">
             <div class="pub-body">
               <a class="pub-title" href="https://www.tandfonline.com/doi/abs/10.1080/00036811.2022.2057305" target="_blank" rel="noopener noreferrer">
@@ -664,6 +790,7 @@
             </div>
           </div>
 
+          <h3 class="pub-group-heading" data-group-year="2020"><span>2020</span><span aria-hidden="true" class="year-rule"></span></h3>
           <div class="pub-card" data-year="2020">
             <div class="pub-body">
               <a class="pub-title" href="https://www.hindawi.com/journals/ijde/2020/3438169/" target="_blank" rel="noopener noreferrer">
@@ -706,9 +833,7 @@
         <h2 class="section-heading">Teaching Experience</h2>
         <span class="section-rule" aria-hidden="true"></span>
         
-        <p class="hero-desc" style="margin-bottom: 32px;">
-          Courses taught at the <strong>Faculty of Sciences Rabat</strong>:
-        </p>
+        <p class="section-intro">University teaching in mathematics at the Faculty of Sciences, Mohammed V University in Rabat.</p>
 
         <div class="timeline">
           
@@ -773,6 +898,7 @@
       <section id="refereeing" class="anim-section">
         <h2 class="section-heading">Refereeing Journals</h2>
         <span class="section-rule" aria-hidden="true"></span>
+        <p class="section-intro">Peer-review service for journals in mathematical analysis, differential equations and applied mathematics.</p>
 
         <div class="journal-tags" role="list">
           <a class="journal-tag" role="listitem" href="https://onlinelibrary.wiley.com/journal/15222616" target="_blank" rel="noopener noreferrer" aria-label="Mathematische Nachrichten journal page">Mathematische Nachrichten</a>
@@ -804,6 +930,8 @@
     <div class="container">
       <h2 class="section-heading">Contact &amp; Academic Profiles</h2>
       <span class="section-rule" aria-hidden="true"></span>
+      <p class="contact-note">For mathematical discussions, scientific collaboration and academic correspondence.</p>
+      <div class="contact-actions"><a class="primary-action" href="mailto:nabil.chemseddine@um5r.ac.ma">Institutional email</a><a class="secondary-action" href="mailto:nab.chemseddine@gmail.com">Personal email</a></div>
       <p class="footer-copy">© 2026 Nabil Chems Eddine · Academic website</p>
       <div class="footer-links">
         <a href="https://scholar.google.com/citations?user=wW8nHf4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
@@ -834,7 +962,7 @@
       const journals = document.getElementById('journal-total');
       let year = 'all';
       const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[–—−]/g,'-').replace(/\s+/g,' ').trim();
-      const records = cards.map(card => ({card, year:card.dataset.year, text:normalize(card.textContent + ' ' + Array.from(card.querySelectorAll('a')).map(a=>a.href).join(' '))}));
+      const records = cards.map(card => ({card, year:card.dataset.year, text:normalize('Nabil Chems Eddine ' + card.textContent + ' ' + Array.from(card.querySelectorAll('a')).map(a=>a.href).join(' '))}));
       const apply = () => {
         const words = normalize(search.value).split(' ').filter(Boolean);
         let shown = 0;
@@ -850,6 +978,7 @@
         });
         status.textContent = shown+' of '+cards.length+' publications · Bibliographic years follow the assigned journal issue when available.';
         empty.hidden = shown!==0;
+        document.querySelectorAll(".pub-group-heading").forEach(heading=>{heading.hidden=!records.some(record=>record.year===heading.dataset.groupYear&&!record.card.hidden);});
       };
       buttons.forEach(button=>button.addEventListener('click',()=>{year=button.dataset.year;apply();}));
       search.addEventListener('input',apply);
