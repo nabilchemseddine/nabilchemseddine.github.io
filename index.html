@@ -17,227 +17,118 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
+    /* Design tokens — one screen palette; print overrides at the end. */
     :root {
-      --navy:#08172a; --navy-light:#10243c; --navy-card:#102239;
-      --offwhite:#f7f3ea; --offwhite-muted:#bbc8d5; --gold:#d9b96b;
-      --gold-light:#f0d797; --gold-border:rgba(217,185,107,.36);
-      --line:rgba(187,200,213,.16); --serif:'Cormorant Garamond',Georgia,serif;
-      --sans:'DM Sans',system-ui,sans-serif; --radius:12px; --max-width:1160px;
+      --navy:#0c192b; --navy-light:#112138; --navy-card:#112138;
+      --offwhite:#f5f1e7; --offwhite-muted:#c1cad5; --gold:#d4b66f;
+      --gold-light:#ead39b; --gold-border:#d4b66f66; --line:#c1cad526;
+      --control-border:#a18b56;
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --sans:'DM Sans',system-ui,sans-serif;
+      --radius:9px; --max-width:1140px; --gutter:28px;
+      --nav-offset:69px;
       color-scheme:dark;
     }
+
+    /* Base and shared layout */
     *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:100px}
-    body{margin:0;background:var(--navy);color:var(--offwhite);font:400 16px/1.7 var(--sans);overflow-wrap:anywhere}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-offset) + 16px)}
+    body{margin:0;background:var(--navy);color:var(--offwhite);font:400 16px/1.72 var(--sans);overflow-wrap:anywhere}
     h1,h2,h3,p{margin:0}
     a{color:var(--gold-light);text-decoration:none}
     a:hover{text-decoration:underline;text-underline-offset:4px}
     button,input{font:inherit}
     button{cursor:pointer}
-    :focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
+    :focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
     [hidden]{display:none!important}
-    .container,.sticky-nav-container{max-width:var(--max-width);padding:0 28px;margin:auto}
-    .skip-link{position:fixed;top:-100px;left:16px;z-index:2000;padding:10px 16px;background:var(--gold);color:var(--navy)}
-    .skip-link:focus{top:12px}
-    #sticky-nav{position:sticky;top:0;z-index:1000;background:rgba(8,23,42,.97);border-bottom:1px solid var(--line)}
-    .sticky-nav-container{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
-    .sticky-nav-brand{font:600 1.36rem/1.1 var(--serif);color:var(--offwhite);white-space:nowrap}
-    .sticky-nav-brand span{color:var(--gold)}
-    .sticky-nav-links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
-    .sticky-nav-links a{font-size:.82rem;color:var(--offwhite-muted);font-weight:500}
-    .sticky-nav-links a:hover,.sticky-nav-links a[aria-current="location"]{color:var(--gold-light)}
-    header{position:relative;padding:76px 0 52px;background:linear-gradient(90deg,rgba(8,23,42,.95),rgba(8,23,42,.82)),url('background.png') center/cover no-repeat;border-bottom:1px solid var(--gold-border)}
-    .hero-wrapper{display:grid;grid-template-columns:minmax(0,1fr) 260px;align-items:center;gap:54px}
-    .hero-kicker,.eyebrow{color:var(--gold);font-weight:600;font-size:.73rem;letter-spacing:.15em;text-transform:uppercase}
-    .hero-name{font:700 clamp(3rem,6.1vw,5.1rem)/.98 var(--serif);letter-spacing:-.035em;margin:14px 0 18px}
-    .hero-name span{color:var(--gold-light)}
-    .hero-subtitle{color:var(--offwhite);font-size:1.02rem;font-weight:500;margin-bottom:12px}
-    .hero-desc{font-size:1rem;color:var(--offwhite-muted);max-width:660px;line-height:1.75}
-    .hero-image-container{display:flex;flex-direction:column;align-items:center;gap:12px}
-    .hero-image{display:block;width:236px;height:236px;object-fit:cover;object-position:center;border:2px solid var(--gold);border-radius:50%;padding:6px;box-shadow:0 14px 46px #0005}
-    .portrait-caption{font-size:.73rem;color:var(--offwhite-muted);text-align:center;letter-spacing:.04em}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
-    .primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold-border);padding:11px 18px;border-radius:6px;font-size:.86rem;font-weight:600}
-    .primary-action{background:var(--gold);color:var(--navy)}
-    .secondary-action{background:#08172a60;color:var(--gold-light)}
-    .academic-bar{border-top:1px solid var(--line);margin-top:42px;padding-top:25px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    .stats-bar{display:flex;gap:30px;align-items:center}
-    .stat-item{display:flex;flex-direction:column;gap:1px}
-    .stat-value{font:600 2.2rem/1 var(--serif);color:var(--gold-light)}
-    .stat-label{font-size:.71rem;letter-spacing:.065em;text-transform:uppercase;color:var(--offwhite-muted)}
-    .profile-links{display:flex;gap:8px;flex-wrap:wrap}
-    .profile-links a{border:1px solid var(--line);border-radius:5px;padding:6px 10px;font-size:.78rem;color:var(--offwhite-muted)}
-    .profile-links a:hover{border-color:var(--gold-border);color:var(--gold-light)}
-    main{padding-top:52px}
-    section{margin-bottom:58px;scroll-margin-top:12px}
-    .section-heading{font:600 clamp(2rem,3.5vw,2.75rem)/1.15 var(--serif);letter-spacing:-.015em}
-    .section-rule{display:block;width:48px;height:2px;background:var(--gold);margin:14px 0 24px}
-    .section-intro{color:var(--offwhite-muted);max-width:790px;font-size:.96rem;margin:0 0 24px}
-    .section-divider{height:1px;background:var(--line);margin:0 0 52px}
-    .interests-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .interest-card,.supervision-card,.highlight-card,.timeline-item{background:var(--navy-card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-    .interest-card{border-top:2px solid var(--gold-border)}
-    .interest-symbol{font:600 1.7rem/1.2 var(--serif);color:var(--gold-light);margin-bottom:12px;min-height:34px}
-    .interest-symbol sup,.interest-symbol sub{font-size:.62em}
-    .interest-title,.supervision-title,.timeline-title{font:600 1.36rem/1.3 var(--serif);color:var(--offwhite);margin:0 0 7px}
-    .interest-desc,.supervision-desc,.timeline-desc{color:var(--offwhite-muted);font-size:.9rem;line-height:1.65}
-    .supervision-card{display:flex;gap:18px;align-items:flex-start;margin-top:20px;background:linear-gradient(115deg,#192c3e,#102239)}
-    .supervision-icon{color:var(--gold-light);font:600 1.8rem/1.2 var(--serif);flex:0 0 40px;text-align:center}
-    .supervision-kicker,.timeline-date{font-size:.75rem;color:var(--gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
-    .supervision-name{color:var(--gold-light);font-weight:600}
-    .highlights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .highlight-card{display:flex;flex-direction:column;gap:10px}
-    .highlight-journal{color:var(--gold);font-size:.75rem;font-weight:600;letter-spacing:.035em}
-    .highlight-card h3{font:600 1.45rem/1.25 var(--serif)}
-    .highlight-card p{color:var(--offwhite-muted);font-size:.89rem}
-    .math-line{font:500 1.35rem/1.4 Georgia,serif;color:var(--gold-light);padding:9px 12px;border-left:2px solid var(--gold-border);background:#08172a65;overflow-wrap:anywhere}
-    .highlight-card a{font-size:.83rem;font-weight:600;margin-top:auto;align-self:flex-start}
-    .section-title-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .publication-search{display:flex;align-items:center;gap:9px}
-    .search-toggle{border:1px solid var(--gold-border);background:var(--navy-card);color:var(--gold-light);width:42px;height:42px;border-radius:6px;display:grid;place-items:center;flex-shrink:0}
-    .search-toggle svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
-    .pub-search-input{display:none;min-width:0;width:min(300px,36vw);border:1px solid var(--gold-border);background:var(--navy-card);color:var(--offwhite);border-radius:6px;padding:9px 12px;font-size:.86rem}
-    .publication-search.open .pub-search-input{display:block}
-    .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-    .filter-btn{background:transparent;color:var(--offwhite-muted);font-size:.81rem;border:1px solid var(--line);border-radius:6px;padding:6px 14px;min-height:36px}
-    .filter-btn:hover,.filter-btn.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-    .publication-status{color:var(--offwhite-muted);font-size:.81rem;margin-bottom:18px}
-    .pub-list{display:grid;gap:0;border-top:1px solid var(--line)}
-    .pub-card{display:flex;align-items:flex-start;gap:18px;padding:20px 4px;border-bottom:1px solid var(--line)}
-    .pub-body{flex:1;min-width:0}
-    .pub-title{display:inline-block;color:var(--offwhite);font:600 1.3rem/1.3 var(--serif);margin-bottom:7px}
-    .pub-title:hover{color:var(--gold-light)}
-    .pub-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
-    .pub-journal{color:var(--gold-light);font-size:.82rem}
-    .pub-year-badge{border:1px solid var(--gold-border);font-size:.7rem;font-weight:600;color:var(--gold-light);padding:1px 7px;border-radius:4px}
-    .pub-authors{font-size:.83rem;color:var(--offwhite-muted)}
-    .pub-action{flex-shrink:0;display:flex;align-items:center;padding-top:4px}
-    .btn-view{display:inline-block;padding:7px 11px;border:1px solid var(--gold-border);border-radius:5px;color:var(--gold-light);font-size:.78rem;white-space:nowrap}
-    .btn-view:hover{background:#d9b96b17}
-    .timeline{display:grid;gap:13px;border-left:1px solid var(--gold-border);padding-left:20px}
-    .timeline-item{position:relative}
-    .timeline-item::before{content:'';position:absolute;left:-26px;top:28px;width:11px;height:11px;border:2px solid var(--gold);border-radius:50%;background:var(--navy)}
-    .timeline-desc ul{padding-left:18px;margin:6px 0 0}
-    .timeline-desc li::marker{color:var(--gold)}
-    .journal-tags{display:flex;flex-wrap:wrap;gap:9px}
-    .journal-tag{display:inline-flex;align-items:center;padding:8px 13px;border:1px solid var(--line);border-radius:6px;background:var(--navy-card);font-size:.83rem;color:var(--offwhite-muted)}
-    .journal-tag:hover{color:var(--gold-light);border-color:var(--gold-border)}
-    footer{border-top:1px solid var(--gold-border);background:#071320;padding:34px 0 44px}
-    .footer-copy{font-size:.8rem;color:var(--offwhite-muted);margin:0 0 13px}
-    .footer-links{display:flex;flex-wrap:wrap;gap:9px 22px}
-    .footer-links a{font-size:.84rem;color:var(--offwhite-muted)}
-    .footer-links a:hover{color:var(--gold-light)}
-    #back-to-top{position:fixed;bottom:22px;right:22px;width:44px;height:44px;border:0;border-radius:6px;background:var(--gold);color:var(--navy);font-size:1.2rem;z-index:999;box-shadow:0 4px 18px #0004}
-    @media(max-width:850px){
-      .sticky-nav-container{padding-top:10px;padding-bottom:10px;flex-wrap:wrap;gap:7px;min-height:0}
-      .sticky-nav-links{gap:10px 18px}
-      .hero-wrapper{grid-template-columns:minmax(0,1fr) 185px;gap:28px}
-      .hero-image{width:178px;height:178px}
-      header{padding:54px 0 36px}
-    }
-    @media(max-width:600px){
-      html{scroll-padding-top:122px}
-      .container,.sticky-nav-container{padding-left:18px;padding-right:18px}
-      .sticky-nav-container{align-items:flex-start}
-      .sticky-nav-links{gap:8px 13px}
-      .sticky-nav-links a{font-size:.76rem}
-      .hero-wrapper{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:24px}
-      .hero-image-container{align-items:flex-start}
-      .hero-image{width:158px;height:158px}
-      .hero-name{font-size:clamp(2.8rem,11vw,4rem)}
-      .hero-desc{font-size:.93rem}
-      .academic-bar{margin-top:30px;gap:20px}
-      .stats-bar{gap:24px}
-      main{padding-top:36px}
-      section{margin-bottom:40px}
-      .section-divider{margin-bottom:36px}
-      .interests-grid,.highlights-grid{grid-template-columns:1fr}
-      .interest-card,.highlight-card,.supervision-card,.timeline-item{padding:18px}
-      .supervision-card{gap:9px}
-      .pub-card{flex-direction:column;gap:7px}
-      .pub-action{padding:0}
-      .section-title-row{flex-wrap:wrap}
-      .pub-search-input{width:min(240px,65vw)}
-      .publication-search.open{flex:1;justify-content:flex-end}
-      .publication-search.open .pub-search-input{flex:1}
-      #back-to-top{bottom:14px;right:14px}
-    }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+    .container,.sticky-nav-container{width:100%;max-width:var(--max-width);padding-inline:var(--gutter);margin-inline:auto}
+    .skip-link{position:fixed;top:12px;left:12px;z-index:2000;padding:10px 16px;background:var(--gold);color:var(--navy);transform:translateY(-160%)}
+    .skip-link:focus{transform:translateY(0)}
 
-    /* A unified mathematical editorial palette */
-    :root {
-      --navy:#0c192b; --navy-light:#112138; --navy-card:#112138;
-      --offwhite:#f5f1e7; --offwhite-muted:#c1cad5; --gold:#d4b66f;
-      --gold-light:#ead39b; --gold-border:#d4b66f66; --line:#c1cad526;
-      --radius:9px; --max-width:1140px;
-    }
-    body{font-size:16px;line-height:1.72}
-    #sticky-nav{background:#0c192bfa}
-    .sticky-nav-container{min-height:69px}
-    .sticky-nav-links{gap:20px}
-    .sticky-nav-links a{position:relative;padding:8px 0}
-    .sticky-nav-links a[aria-current="location"]::after{content:"";height:1px;background:var(--gold);position:absolute;bottom:2px;left:0;right:0}
+    /* Navigation */
+    #sticky-nav{position:sticky;top:0;z-index:1000;background:#0c192bfa;border-bottom:1px solid var(--line)}
+    .sticky-nav-container{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:69px}
+    .sticky-nav-brand{font:600 1.36rem/1.1 var(--serif);color:var(--offwhite);flex-shrink:0}
+    .sticky-nav-brand span{color:var(--gold)}
+    .sticky-nav-links{display:flex;gap:2px 20px;align-items:center;flex-wrap:wrap;min-width:0}
+    .sticky-nav-links a{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:5px 0;font-size:.82rem;color:var(--offwhite-muted);font-weight:500}
+    .sticky-nav-links a:hover,.sticky-nav-links a[aria-current="location"]{color:var(--gold-light)}
+    .sticky-nav-links a[aria-current="location"]::after{content:"";height:1px;background:var(--gold);position:absolute;bottom:4px;left:0;right:0}
+
+    /* Hero — preserve the original mathematical background and portrait geometry. */
     header{
-      padding:78px 0 38px;
-      background-color:var(--navy);
+      position:relative;padding:78px 0 38px;background-color:var(--navy);
       background-image:
         linear-gradient(0deg,rgba(6,15,27,.89) 0%,rgba(6,15,27,.27) 22%,transparent 48%),
-        linear-gradient(90deg,rgba(6,15,27,.52) 0%,rgba(6,15,27,.58) 38%,rgba(6,15,27,.23) 67%,rgba(6,15,27,.12) 100%),
+        linear-gradient(90deg,rgba(6,15,27,.66) 0%,rgba(6,15,27,.64) 38%,rgba(6,15,27,.28) 67%,rgba(6,15,27,.12) 100%),
         url('background.png');
-      background-size:cover;
-      background-position:center,center,left center;
-      background-repeat:no-repeat;
+      background-size:cover;background-position:center,center,left center;background-repeat:no-repeat;
       border-bottom:1px solid var(--gold-border);
     }
+    .hero-wrapper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,310px);align-items:center;gap:46px}
+    .hero-text,.hero-image-container{min-width:0}
+    .hero-kicker,.eyebrow{color:var(--gold);font-weight:600;font-size:.74rem;letter-spacing:.15em;text-transform:uppercase}
+    .hero-name{font:700 clamp(3.4rem,6.4vw,5.3rem)/1.02 var(--serif);letter-spacing:-.035em;margin:15px 0}
+    .hero-name span{color:var(--gold-light)}
+    .hero-subtitle{color:var(--offwhite);font-size:.98rem;font-weight:500;margin-bottom:12px}
+    .hero-desc{font-size:1rem;color:var(--offwhite-muted);max-width:640px;line-height:1.75}
+    .hero-image-container{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+    .portrait-frame{width:min(100%,310px);aspect-ratio:1;display:grid;place-items:center;position:relative;isolation:isolate}
+    .hero-geometry{position:absolute;inset:0;width:100%;height:100%;color:var(--gold);z-index:-1;filter:drop-shadow(0 0 3px #0c192b);opacity:.85;pointer-events:none}
+    .hero-image{display:block;width:76%;height:76%;object-fit:cover;object-position:center;background:var(--navy);border:2px solid var(--gold);border-radius:50%;padding:4px;box-shadow:0 12px 36px #0008}
+    .portrait-caption{font-size:.73rem;color:var(--offwhite-muted);text-align:center;letter-spacing:.04em}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+    .primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--gold-border);padding:11px 18px;border-radius:5px;font-size:.86rem;font-weight:600}
+    .primary-action{background:var(--gold);color:var(--navy)}
+    .secondary-action{background:transparent;color:var(--gold-light)}
+    .academic-bar{border-top:1px solid #d4b66f4d;margin-top:40px;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .stats-bar{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center}
+    .stat-item{display:flex;flex-direction:column;gap:1px;min-width:0}
+    .stat-value{font:600 2.15rem/1 var(--serif);color:var(--gold-light)}
+    .stat-label{font-size:.71rem;letter-spacing:.065em;text-transform:uppercase;color:var(--offwhite-muted)}
+    .profile-links{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+    .profile-links a{display:inline-flex;align-items:center;min-height:36px;border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:.78rem;color:var(--offwhite-muted)}
+    .profile-links a:hover{border-color:var(--gold-border);color:var(--gold-light)}
     header .hero-name{color:#fff8ec;text-shadow:0 2px 20px #050d19b3}
     header .hero-name span{color:#f0d797}
     header .hero-kicker{color:#ead39b;text-shadow:0 1px 8px #050d19}
     header .hero-subtitle{color:#f5f1e7;text-shadow:0 1px 8px #050d19}
     header .hero-desc{color:#f0f2f5;text-shadow:0 1px 4px #050d19,0 1px 12px #050d19}
     header .secondary-action{background:#081524ba;color:#f0d797}
-    header .academic-bar{border-top:1px solid #d4b66f4d}
     header .profile-links a{background:#0c192bd9;border-color:#d4b66f4d;color:#e1e6ed}
     header .profile-links a:hover{color:#f0d797;border-color:var(--gold)}
-    header .hero-geometry{filter:drop-shadow(0 0 3px #0c192b);opacity:.85}
-    header .hero-image{background:#0c192b;border:2px solid var(--gold);box-shadow:0 12px 36px #0008}
     header .stat-label{color:#dbe2eb}
-    @media(max-width:600px){
-      header{background-image:linear-gradient(0deg,rgba(6,15,27,.91),rgba(6,15,27,.68) 50%,rgba(6,15,27,.24)),url('background.png');background-position:center,left center}
-    }
-    .hero-wrapper{grid-template-columns:minmax(0,1fr) 310px;gap:46px}
-    .hero-kicker{font-size:.74rem;letter-spacing:.15em}
-    .hero-name{font-size:clamp(3.4rem,6.4vw,5.3rem);line-height:1.02;margin:15px 0 15px}
-    .hero-subtitle{font-size:.98rem}
-    .hero-desc{max-width:640px}
-    .hero-image-container{justify-content:center}
-    .portrait-frame{width:min(100%,310px);aspect-ratio:1;display:grid;place-items:center;position:relative;isolation:isolate}
-    .hero-geometry{position:absolute;inset:0;width:100%;height:100%;color:var(--gold);z-index:-1}
-    .hero-image{width:76%;height:76%;padding:4px;border:1px solid var(--gold);box-shadow:0 12px 36px #0004;background:var(--navy)}
-    .primary-action,.secondary-action{border-radius:5px}
-    .secondary-action{background:transparent}
-    .academic-bar{margin-top:40px;padding-top:24px}
-    .stat-value{font-size:2.15rem}
-    .profile-links a{background:transparent;border-radius:4px}
+
+    /* Section structure and cards */
     main{padding-top:59px}
     section{margin-bottom:64px}
-    .section-heading{font-size:clamp(2.1rem,3.7vw,2.9rem);line-height:1.1}
-    .section-rule{width:60px;margin:14px 0 24px;background:linear-gradient(90deg,var(--gold),#d4b66f30)}
-    .section-divider{margin-bottom:59px}
-    .section-intro{max-width:800px;line-height:1.75}
-    .interest-card,.highlight-card,.timeline-item,.supervision-card{background:var(--navy-card);box-shadow:none;border:1px solid var(--line);border-radius:var(--radius)}
-    .interest-card{position:relative;padding:24px;border-left:2px solid var(--gold-border)}
-    .interest-index{position:absolute;right:20px;top:20px;font-size:.72rem;color:var(--offwhite-muted);font-variant-numeric:tabular-nums;letter-spacing:.1em}
-    .interest-symbol{padding-right:34px;font:400 1.5rem/1.35 Georgia,serif;min-height:32px;color:var(--gold-light)}
-    .interest-title,.supervision-title,.timeline-title{font-size:1.42rem}
-    .interest-desc,.supervision-desc,.timeline-desc{font-size:.92rem}
-    .supervision-card{border-left:2px solid var(--gold);background:var(--navy-card)}
-    .supervision-icon{font-size:1.6rem}
+    .section-heading{font:600 clamp(2.1rem,3.7vw,2.9rem)/1.1 var(--serif);letter-spacing:-.015em}
+    .section-rule{display:block;width:60px;height:2px;margin:14px 0 24px;background:linear-gradient(90deg,var(--gold),#d4b66f30)}
+    .section-intro{color:var(--offwhite-muted);max-width:800px;font-size:.96rem;line-height:1.75;margin:0 0 24px}
+    .section-divider{height:1px;background:var(--line);margin-bottom:59px}
+    .interests-grid,.highlights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .interests-grid{gap:16px}
     .highlights-grid{gap:20px}
-    .highlight-card{padding:24px;gap:11px}
-    .highlight-card h3{font-size:1.52rem}
-    .highlight-card .highlight-journal{color:var(--gold-light);font-size:.76rem}
+    .interest-card,.highlight-card,.timeline-item,.supervision-card{min-width:0;background:var(--navy-card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+    .interest-card{position:relative;border-left:2px solid var(--gold-border)}
+    .interest-index{position:absolute;right:20px;top:20px;font-size:.72rem;color:var(--offwhite-muted);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+    .interest-symbol{padding-right:34px;font:400 1.5rem/1.35 Georgia,serif;min-height:32px;color:var(--gold-light);margin-bottom:12px}
+    .interest-symbol sup,.interest-symbol sub{font-size:.62em}
+    .interest-title,.supervision-title,.timeline-title{font:600 1.42rem/1.3 var(--serif);color:var(--offwhite);margin-bottom:7px}
+    .interest-desc,.supervision-desc,.timeline-desc{color:var(--offwhite-muted);font-size:.92rem;line-height:1.65}
+    .supervision-card{display:flex;gap:18px;align-items:flex-start;margin-top:20px;border-left:2px solid var(--gold);padding:22px}
+    .supervision-icon{color:var(--gold-light);font:600 1.6rem/1.2 var(--serif);flex:0 0 40px;text-align:center}
+    .supervision-kicker,.timeline-date{font-size:.75rem;color:var(--gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+    .supervision-name{color:var(--gold-light);font-weight:600}
+    .highlight-card{display:flex;flex-direction:column;gap:11px}
+    .highlight-journal{color:var(--gold-light);font-size:.76rem;font-weight:600;letter-spacing:.035em}
+    .highlight-card h3{font:600 1.52rem/1.25 var(--serif)}
+    .highlight-card p{color:var(--offwhite-muted);font-size:.89rem}
+    .math-line{font:500 1.16rem/1.4 Georgia,serif;color:var(--gold-light);padding:5px 10px;border-left:1px solid var(--gold-border)}
+    .highlight-card a{font-size:.83rem;font-weight:600;margin-top:auto;align-self:flex-start;padding:6px 0;min-height:32px}
     .research-figure{margin:2px 0 0;background:var(--navy);border:1px solid var(--line);border-radius:5px;padding:8px 10px 10px}
     .research-figure svg{width:100%;height:auto;display:block}
-    .research-figure figcaption{font-size:.73rem;line-height:1.45;color:var(--offwhite-muted);border-top:1px solid var(--line);padding:8px 5px 0}
+    .research-figure figcaption{font-size:.75rem;line-height:1.45;color:var(--offwhite-muted);border-top:1px solid var(--line);padding:8px 5px 0}
     .research-figure .axis{stroke:#c1cad57d;stroke-width:1}
     .research-figure .diagram-grid{stroke:#c1cad512;stroke-width:.8}
     .diagram-primary{stroke:var(--gold-light);stroke-width:1.9;fill:none;stroke-linejoin:round}
@@ -251,67 +142,125 @@
     .diagram-accent{fill:var(--gold-light);font-size:11px}
     .domain-shape{stroke:var(--gold-light);stroke-width:1.4;fill:#d4b66f12}
     .diagram-shell{fill:#d4b66f08}
-    .math-line{font-size:1.16rem;background:transparent;border-left:1px solid var(--gold-border);padding:5px 10px}
-    .highlight-card a{padding-top:6px}
-    .pub-title{font-size:1.28rem}
-    .pub-card{padding:18px 1px;gap:24px}
+
+    /* Publications, filters and search */
+    .section-title-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .publication-search{display:flex;align-items:center;gap:9px;min-width:0;max-width:100%}
+    .search-toggle{border:1px solid var(--control-border);background:var(--navy-card);color:var(--gold-light);width:44px;height:44px;border-radius:6px;display:grid;place-items:center;flex-shrink:0}
+    .search-toggle svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none}
+    .pub-search-input{display:none;min-width:0;width:min(300px,36vw);min-height:44px;border:1px solid var(--control-border);background:var(--navy-card);color:var(--offwhite);border-radius:6px;padding:9px 12px;font-size:1rem}
+    .pub-search-input::placeholder{color:var(--offwhite-muted);opacity:1}
+    .publication-search.open .pub-search-input{display:block}
+    .filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .filter-btn{background:transparent;color:var(--offwhite-muted);font-size:.81rem;border:1px solid var(--control-border);border-radius:6px;padding:6px 14px;min-height:44px}
+    .filter-btn:hover,.filter-btn.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+    .publication-status{color:var(--offwhite-muted);font-size:.81rem;margin-bottom:18px}
+    .pub-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
     .pub-group-heading{display:flex;align-items:center;gap:18px;font:600 1.8rem/1.25 var(--serif);color:var(--gold-light);padding:22px 0 2px}
-    .year-rule{height:1px;background:var(--gold-border);flex:1}
     .pub-group-heading:first-child{padding-top:15px}
-    .pub-list{border-top:0}
+    .year-rule{height:1px;background:var(--gold-border);flex:1}
+    .pub-card{display:flex;align-items:flex-start;gap:24px;padding:18px 1px;border-bottom:1px solid var(--line);min-width:0}
+    .pub-body{flex:1;min-width:0}
+    .pub-title{display:inline-block;color:var(--offwhite);font:600 1.28rem/1.3 var(--serif);margin-bottom:7px}
+    .pub-title:hover{color:var(--gold-light)}
+    .pub-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+    .pub-journal{color:var(--gold-light);font-size:.82rem}
     .pub-year-badge{display:none}
-    .filter-btn{min-height:40px}
-    .journal-tag{background:transparent;padding:9px 12px}
-    .timeline-item{padding:21px 24px}
-    footer{background:var(--navy);padding:43px 0 48px}
+    .pub-authors{font-size:.83rem;color:var(--offwhite-muted)}
+    .pub-action{flex-shrink:0;display:flex;align-items:center;padding-top:4px}
+    .btn-view{display:inline-flex;align-items:center;min-height:36px;padding:7px 11px;border:1px solid var(--gold-border);border-radius:5px;color:var(--gold-light);font-size:.78rem;white-space:nowrap}
+    .btn-view:hover{background:#d9b96b17}
+
+    /* Teaching, refereeing, and contact */
+    .timeline{display:grid;gap:13px;border-left:1px solid var(--gold-border);padding-left:20px}
+    .timeline-item{position:relative;padding:21px 24px}
+    .timeline-item::before{content:'';position:absolute;left:-26px;top:28px;width:11px;height:11px;border:2px solid var(--gold);border-radius:50%;background:var(--navy)}
+    .timeline-desc ul{padding-left:18px;margin:6px 0 0}
+    .timeline-desc li::marker{color:var(--gold)}
+    .journal-tags{display:flex;flex-wrap:wrap;gap:9px;margin:0;padding:0;list-style:none}
+    .journal-tags li{min-width:0;max-width:100%}
+    .journal-tag{display:inline-flex;align-items:center;min-height:42px;max-width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;font-size:.83rem;color:var(--offwhite-muted)}
+    .journal-tag:hover{color:var(--gold-light);border-color:var(--gold-border)}
+    footer{border-top:1px solid var(--gold-border);background:var(--navy);padding:43px 0 64px}
+    .footer-copy{font-size:.8rem;color:var(--offwhite-muted);margin-bottom:13px}
     .contact-note{color:var(--offwhite-muted);max-width:600px;font-size:.93rem}
     .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
-    .footer-links{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    .footer-links{display:flex;flex-wrap:wrap;gap:9px 22px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    .footer-links a{font-size:.84rem;color:var(--offwhite-muted)}
+    .footer-links a:hover{color:var(--gold-light)}
+    #back-to-top{position:fixed;bottom:22px;right:22px;width:44px;height:44px;border:0;border-radius:6px;background:var(--gold);color:var(--navy);font-size:1.2rem;z-index:999;box-shadow:0 4px 18px #0004}
+
+    /* Responsive rules, ordered from wide to narrow. */
     @media(max-width:850px){
-      .sticky-nav-container{min-height:0}
-      .sticky-nav-links{gap:10px 16px}
+      .sticky-nav-container{padding-block:10px;flex-wrap:wrap;gap:5px;min-height:0}
+      .sticky-nav-links{gap:0 16px}
       header{padding:48px 0 30px}
-      .hero-wrapper{grid-template-columns:minmax(0,1fr) 220px;gap:22px}
+      .hero-wrapper{grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:22px}
       .hero-name{font-size:clamp(2.9rem,6.2vw,4.3rem)}
       .highlight-card{padding:18px}
     }
     @media(max-width:600px){
-      .sticky-nav-container{gap:3px;flex-direction:column;align-items:stretch;padding-top:9px;padding-bottom:4px}
+      :root{--gutter:18px;--nav-offset:0px}
+      #sticky-nav{position:static}
+      .sticky-nav-container{gap:7px;flex-direction:column;align-items:stretch;padding-block:10px}
       .sticky-nav-brand{font-size:1.24rem}
-      .sticky-nav-links{flex-wrap:nowrap;gap:16px;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px}
-      .sticky-nav-links a{white-space:nowrap;flex-shrink:0;font-size:.77rem}
-      html{scroll-padding-top:96px}
-      header{padding:29px 0 31px}
-      .hero-wrapper{display:flex;flex-direction:column-reverse;gap:14px}
-      .hero-image-container{align-self:center;width:208px;align-items:center}
-      .portrait-frame{width:208px}
+      .sticky-nav-links{gap:0 14px}
+      .sticky-nav-links a{min-height:36px;font-size:.8rem}
+      header{
+        padding:29px 0 31px;
+        background-image:linear-gradient(0deg,rgba(6,15,27,.91),rgba(6,15,27,.74) 50%,rgba(6,15,27,.24)),url('background.png');
+        background-position:center,left center;
+      }
+      .hero-wrapper{display:flex;flex-direction:column-reverse;align-items:stretch;gap:14px}
+      .hero-image-container{align-self:center;width:min(100%,208px)}
       .hero-name{font-size:clamp(2.8rem,10.8vw,4rem)}
       .hero-kicker{font-size:.67rem}
+      .hero-desc{font-size:.93rem}
       .hero-actions{margin-top:20px}
       .academic-bar{margin-top:28px;padding-top:20px}
+      .stats-bar{gap:14px 24px}
+      .stat-label{font-size:.69rem}
       main{padding-top:37px}
       section{margin-bottom:42px}
       .section-divider{margin-bottom:39px}
+      .interests-grid,.highlights-grid{grid-template-columns:minmax(0,1fr)}
       .interest-card,.highlight-card,.timeline-item,.supervision-card{padding:18px}
-      .pub-card{gap:8px;padding:16px 0}
+      .supervision-card{gap:9px}
+      .pub-card{flex-direction:column;gap:8px;padding:16px 0}
+      .pub-action{padding:0}
       .pub-group-heading{padding-top:19px}
       .research-figure{padding:7px}
-      .stat-label{font-size:.69rem}
+      .publication-search.open{width:100%;justify-content:flex-end}
+      .publication-search.open .pub-search-input{flex:1;width:0}
       .contact-actions a{font-size:.8rem}
+      #back-to-top{bottom:14px;right:14px}
+    }
+    @media(max-height:480px){
+      /* In short landscape/zoomed viewports, a wrapped sticky bar would mask content. */
+      :root{--nav-offset:0px}
+      #sticky-nav{position:static}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition:none!important}
     }
     @media print{
-      :root{color-scheme:light;--navy:#fff;--navy-card:#fff;--offwhite:#111;--offwhite-muted:#333;--gold:#725719;--gold-light:#725719;--gold-border:#aaa;--line:#ddd}
-      #sticky-nav,#back-to-top,.hero-geometry,.hero-actions,.publication-search,.filter-row,.contact-actions{display:none!important}
+      :root{
+        color-scheme:light;--navy:#fff;--navy-card:#fff;--offwhite:#111;
+        --offwhite-muted:#333;--gold:#725719;--gold-light:#725719;
+        --gold-border:#aaa;--line:#ddd;--nav-offset:0px;
+      }
+      #sticky-nav,#back-to-top,.skip-link,.hero-geometry,.hero-actions,.publication-search,.filter-row,.contact-actions,.publication-status,#publication-empty{display:none!important}
       header,footer{background:#fff;padding:12px 0}
       header .hero-name,header .hero-name span,header .hero-kicker,header .hero-subtitle,header .hero-desc,header .stat-label,header .profile-links a{color:#111;text-shadow:none;background:transparent}
-      .pub-card,.highlight-card,.interest-card{break-inside:avoid}
       .hero-name{font-size:36pt}
+      .pub-card,.highlight-card,.interest-card,.supervision-card,.timeline-item{break-inside:avoid}
+      .pub-card[hidden],.pub-group-heading[hidden]{display:flex!important}
     }
-
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#research">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- ========== STICKY NAV ========== -->
   <div id="sticky-nav">
@@ -330,7 +279,7 @@
   </div>
 
   <!-- ========== HEADER ========== -->
-  <header id="home">
+  <header id="home" tabindex="-1">
     <div class="container">
       <div class="hero-wrapper">
         <div class="hero-text">
@@ -366,7 +315,7 @@
   </header>
 
   <!-- ========== MAIN ========== -->
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="container">
 
       <!-- RESEARCH INTERESTS -->
@@ -927,27 +876,27 @@
         <span class="section-rule" aria-hidden="true"></span>
         <p class="section-intro">Peer-review service for journals in mathematical analysis, differential equations and applied mathematics.</p>
 
-        <div class="journal-tags" role="list">
-          <a class="journal-tag" role="listitem" href="https://onlinelibrary.wiley.com/journal/15222616" target="_blank" rel="noopener noreferrer" aria-label="Mathematische Nachrichten journal page">Mathematische Nachrichten</a>
-          <a class="journal-tag" role="listitem" href="https://onlinelibrary.wiley.com/journal/10991476" target="_blank" rel="noopener noreferrer" aria-label="Mathematical Methods in the Applied Sciences journal page">Mathematical Methods in the Applied Sciences</a>
-          <a class="journal-tag" role="listitem" href="https://link.springer.com/journal/9" target="_blank" rel="noopener noreferrer" aria-label="Mediterranean Journal of Mathematics journal page">Mediterranean Journal of Mathematics</a>
-          <a class="journal-tag" role="listitem" href="https://www.aimsciences.org/eect" target="_blank" rel="noopener noreferrer" aria-label="Evolution Equations and Control Theory journal page">Evolution Equations and Control Theory</a>
-          <a class="journal-tag" role="listitem" href="https://www.sciencedirect.com/journal/journal-of-differential-equations" target="_blank" rel="noopener noreferrer" aria-label="Journal of Differential Equations journal page">Journal of Differential Equations</a>
-          <a class="journal-tag" role="listitem" href="https://www.sciencedirect.com/journal/communications-in-nonlinear-science-and-numerical-simulation" target="_blank" rel="noopener noreferrer" aria-label="Communications in Nonlinear Science and Numerical Simulation journal page">Communications in Nonlinear Science and Numerical Simulation</a>
-          <a class="journal-tag" role="listitem" href="https://link.springer.com/journal/12346" target="_blank" rel="noopener noreferrer" aria-label="Qualitative Theory of Dynamical Systems journal page">Qualitative Theory of Dynamical Systems</a>
-          <a class="journal-tag" role="listitem" href="https://link.springer.com/journal/40840" target="_blank" rel="noopener noreferrer" aria-label="The Bulletin of the Malaysian Mathematical Society Series 2 journal page">The Bulletin of the Malaysian Mathematical Society Series 2</a>
-          <a class="journal-tag" role="listitem" href="https://jnva.biemdas.com/" target="_blank" rel="noopener noreferrer" aria-label="Journal of Nonlinear and Variational Analysis journal page">Journal of Nonlinear and Variational Analysis</a>
-          <a class="journal-tag" role="listitem" href="https://www.hindawi.com/journals/jfs/" target="_blank" rel="noopener noreferrer" aria-label="Journal of Function Spaces journal page">Journal of Function Spaces</a>
-          <a class="journal-tag" role="listitem" href="https://www.isr-publications.com/jmcs" target="_blank" rel="noopener noreferrer" aria-label="Journal of Mathematics and Computer Science journal page">Journal of Mathematics and Computer Science</a>
-          <a class="journal-tag" role="listitem" href="https://journals.vilniustech.lt/index.php/MMA" target="_blank" rel="noopener noreferrer" aria-label="Mathematical Modelling and Analysis journal page">Mathematical Modelling and Analysis</a>
-          <a class="journal-tag" role="listitem" href="https://www.aimspress.com/journal/Math" target="_blank" rel="noopener noreferrer" aria-label="AIMS Mathematics journal page">AIMS Mathematics</a>
-          <a class="journal-tag" role="listitem" href="https://mbpapers.math.cas.cz/" target="_blank" rel="noopener noreferrer" aria-label="Mathematica Bohemica journal page">Mathematica Bohemica</a>
-          <a class="journal-tag" role="listitem" href="https://journalofinequalitiesandapplications.springeropen.com/" target="_blank" rel="noopener noreferrer" aria-label="Journal of Inequalities and Applications journal page">Journal of Inequalities and Applications</a>
-          <a class="journal-tag" role="listitem" href="https://journal.pmf.ni.ac.rs/filomat/index.php/filomat" target="_blank" rel="noopener noreferrer" aria-label="Filomat journal page">Filomat</a>
-          <a class="journal-tag" role="listitem" href="https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics" target="_blank" rel="noopener noreferrer" aria-label="Rocky Mountain Journal of Mathematics journal page">Rocky Mountain Journal of Mathematics</a>
-          <a class="journal-tag" role="listitem" href="https://cubo.ufro.cl/" target="_blank" rel="noopener noreferrer" aria-label="CUBO, A Mathematical Journal journal page">CUBO, A Mathematical Journal</a>
-          <a class="journal-tag" role="listitem" href="https://www.degruyterbrill.com/view/journals/dema/dema-overview.xml" target="_blank" rel="noopener noreferrer" aria-label="Demonstratio Mathematica journal page">Demonstratio Mathematica</a>
-        </div>
+        <ul class="journal-tags" role="list">
+          <li><a class="journal-tag" href="https://onlinelibrary.wiley.com/journal/15222616" target="_blank" rel="noopener noreferrer" aria-label="Mathematische Nachrichten journal page">Mathematische Nachrichten</a></li>
+          <li><a class="journal-tag" href="https://onlinelibrary.wiley.com/journal/10991476" target="_blank" rel="noopener noreferrer" aria-label="Mathematical Methods in the Applied Sciences journal page">Mathematical Methods in the Applied Sciences</a></li>
+          <li><a class="journal-tag" href="https://link.springer.com/journal/9" target="_blank" rel="noopener noreferrer" aria-label="Mediterranean Journal of Mathematics journal page">Mediterranean Journal of Mathematics</a></li>
+          <li><a class="journal-tag" href="https://www.aimsciences.org/eect" target="_blank" rel="noopener noreferrer" aria-label="Evolution Equations and Control Theory journal page">Evolution Equations and Control Theory</a></li>
+          <li><a class="journal-tag" href="https://www.sciencedirect.com/journal/journal-of-differential-equations" target="_blank" rel="noopener noreferrer" aria-label="Journal of Differential Equations journal page">Journal of Differential Equations</a></li>
+          <li><a class="journal-tag" href="https://www.sciencedirect.com/journal/communications-in-nonlinear-science-and-numerical-simulation" target="_blank" rel="noopener noreferrer" aria-label="Communications in Nonlinear Science and Numerical Simulation journal page">Communications in Nonlinear Science and Numerical Simulation</a></li>
+          <li><a class="journal-tag" href="https://link.springer.com/journal/12346" target="_blank" rel="noopener noreferrer" aria-label="Qualitative Theory of Dynamical Systems journal page">Qualitative Theory of Dynamical Systems</a></li>
+          <li><a class="journal-tag" href="https://link.springer.com/journal/40840" target="_blank" rel="noopener noreferrer" aria-label="The Bulletin of the Malaysian Mathematical Society Series 2 journal page">The Bulletin of the Malaysian Mathematical Society Series 2</a></li>
+          <li><a class="journal-tag" href="https://jnva.biemdas.com/" target="_blank" rel="noopener noreferrer" aria-label="Journal of Nonlinear and Variational Analysis journal page">Journal of Nonlinear and Variational Analysis</a></li>
+          <li><a class="journal-tag" href="https://www.hindawi.com/journals/jfs/" target="_blank" rel="noopener noreferrer" aria-label="Journal of Function Spaces journal page">Journal of Function Spaces</a></li>
+          <li><a class="journal-tag" href="https://www.isr-publications.com/jmcs" target="_blank" rel="noopener noreferrer" aria-label="Journal of Mathematics and Computer Science journal page">Journal of Mathematics and Computer Science</a></li>
+          <li><a class="journal-tag" href="https://journals.vilniustech.lt/index.php/MMA" target="_blank" rel="noopener noreferrer" aria-label="Mathematical Modelling and Analysis journal page">Mathematical Modelling and Analysis</a></li>
+          <li><a class="journal-tag" href="https://www.aimspress.com/journal/Math" target="_blank" rel="noopener noreferrer" aria-label="AIMS Mathematics journal page">AIMS Mathematics</a></li>
+          <li><a class="journal-tag" href="https://mbpapers.math.cas.cz/" target="_blank" rel="noopener noreferrer" aria-label="Mathematica Bohemica journal page">Mathematica Bohemica</a></li>
+          <li><a class="journal-tag" href="https://journalofinequalitiesandapplications.springeropen.com/" target="_blank" rel="noopener noreferrer" aria-label="Journal of Inequalities and Applications journal page">Journal of Inequalities and Applications</a></li>
+          <li><a class="journal-tag" href="https://journal.pmf.ni.ac.rs/filomat/index.php/filomat" target="_blank" rel="noopener noreferrer" aria-label="Filomat journal page">Filomat</a></li>
+          <li><a class="journal-tag" href="https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics" target="_blank" rel="noopener noreferrer" aria-label="Rocky Mountain Journal of Mathematics journal page">Rocky Mountain Journal of Mathematics</a></li>
+          <li><a class="journal-tag" href="https://cubo.ufro.cl/" target="_blank" rel="noopener noreferrer" aria-label="CUBO, A Mathematical Journal journal page">CUBO, A Mathematical Journal</a></li>
+          <li><a class="journal-tag" href="https://www.degruyterbrill.com/view/journals/dema/dema-overview.xml" target="_blank" rel="noopener noreferrer" aria-label="Demonstratio Mathematica journal page">Demonstratio Mathematica</a></li>
+        </ul>
       </section>
 
     </div><!-- /container -->
@@ -1024,9 +973,16 @@
       const top=document.getElementById('back-to-top');
       const nav=Array.from(document.querySelectorAll('.sticky-nav-links a'));
       const sections=nav.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+      const navBar=document.getElementById('sticky-nav');
+      const syncNavOffset=()=>{
+        const sticky=getComputedStyle(navBar).position==='sticky';
+        const height=sticky ? Math.ceil(navBar.getBoundingClientRect().height) : 0;
+        document.documentElement.style.setProperty('--nav-offset',height+'px');
+        return height;
+      };
       const refresh=()=>{
         top.hidden=window.scrollY<500;
-        const offset=document.getElementById('sticky-nav').getBoundingClientRect().height+25;
+        const offset=syncNavOffset()+25;
         let current='home';
         for(const section of sections){if(section.getBoundingClientRect().top<=offset)current=section.id;}
         if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-8)current='contact';
@@ -1034,7 +990,12 @@
       };
       window.addEventListener('scroll',refresh,{passive:true});
       window.addEventListener('resize',refresh);
-      top.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+      if('ResizeObserver' in window) new ResizeObserver(refresh).observe(navBar);
+      if(document.fonts) document.fonts.ready.then(refresh);
+      top.addEventListener('click',()=>{
+        document.getElementById('home').focus({preventScroll:true});
+        window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      });
       refresh();
     })();
 </script>
